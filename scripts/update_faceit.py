@@ -11,8 +11,8 @@ API_KEY = os.environ.get("FACEIT_API_KEY", "").strip()
 BASE_URL = "https://open.faceit.com/data/v4"
 STATS_PATH = Path("stats.json")
 
-# 9 декабря 2026, 00:00:00 UTC по умолчанию (можно переопределить через SEASON_10_START_UNIX)
-DEFAULT_SEASON_10_START = int(datetime(2026, 12, 9, 0, 0, tzinfo=timezone.utc).timestamp())
+# 9 декабря 2026, 13:00:00 CET (UTC+1) == 12:00:00 UTC == 1765281600
+SEASON_10_START_CET_UNIX = 1765281600
 
 ROSTER = [
     {
@@ -68,13 +68,11 @@ ROSTER = [
 ]
 
 
-def get_season_bounds() -> tuple[int, int | None]:
-    raw_start = os.environ.get("SEASON_10_START_UNIX", "").strip()
-    start_ts = int(raw_start) if raw_start else DEFAULT_SEASON_10_START
-
-    raw_end = os.environ.get("SEASON_10_END_UNIX", "").strip()
-    end_ts = int(raw_end) if raw_end else None
-    return start_ts, end_ts
+def get_season_start() -> int:
+    raw = os.environ.get("SEASON_10_START_UNIX", "").strip()
+    if raw:
+        return int(raw)
+    return SEASON_10_START_CET_UNIX
 
 
 def faceit_get(path: str, allow_404: bool = False) -> dict | None:
@@ -85,7 +83,7 @@ def faceit_get(path: str, allow_404: bool = False) -> dict | None:
         headers={
             "Authorization": f"Bearer {API_KEY}",
             "Accept": "application/json",
-            "User-Agent": "ALTUS-ESPORTS-Season10-Updater/1.1",
+            "User-Agent": "ALTUS-ESPORTS-Season10-Updater/1.2",
         },
     )
     try:
@@ -115,18 +113,23 @@ def resolve_player_id(member: dict, cached_player: dict | None) -> str:
     raise RuntimeError(f"Не найден игрок на FACEIT: {candidates}")
 
 
+def normalize_ts(val) -> int:
+    if val is None:
+        return 0
+    try:
+        ts = int(val)
+    except (ValueError, TypeError):
+        return 0
+    if ts > 10_000_000_000:
+        ts //= 1000
+    return ts if ts > 0 else 0
+
+
 def extract_match_timestamp(item: dict) -> int:
     for key in ("finished_at", "started_at", "game_start_at", "configured_at"):
-        val = item.get(key)
-        if val is not None:
-            try:
-                ts = int(val)
-                if ts > 10_000_000_000:
-                    ts //= 1000
-                if ts > 0:
-                    return ts
-            except (ValueError, TypeError):
-                continue
+        ts = normalize_ts(item.get(key))
+        if ts > 0:
+            return ts
     return 0
 
 
@@ -161,9 +164,8 @@ def extract_match_player_stats(stats_payload: dict, player_id: str) -> dict | No
 
 
 def main() -> None:
-    season_start, season_end = get_season_bounds()
+    season_start = get_season_start()
     now_ts = int(time.time())
-    upper_ts = season_end if season_end is not None else now_ts
 
     existing = {}
     if STATS_PATH.exists():
@@ -187,7 +189,7 @@ def main() -> None:
         player_id = resolve_player_id(member, prev)
 
         history = faceit_get(
-            f"/players/{player_id}/history?game=cs2&from={season_start}&to={upper_ts}&limit=100"
+            f"/players/{player_id}/history?game=cs2&from={season_start}&to={now_ts}&limit=100"
         ) or {}
         raw_items = history.get("items", [])
 
@@ -198,8 +200,6 @@ def main() -> None:
                 continue
             ts = extract_match_timestamp(item)
             if ts < season_start:
-                continue
-            if season_end is not None and ts > season_end:
                 continue
             season_matches.append((ts, str(mid)))
 
@@ -274,8 +274,10 @@ def main() -> None:
 
         players_out.append(entry)
 
+    start_iso = datetime.fromtimestamp(season_start, tz=timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     output = {
         "season": 10,
+        "seasonStartLabel": "2026-12-09 13:00 CET",
         "season10StartUnix": season_start,
         "updatedAtUnix": int(time.time()),
         "players": players_out,
@@ -284,7 +286,7 @@ def main() -> None:
         json.dumps(output, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
-    print(f"Готово. Сезон: 10, старт (UTC): {season_start}, игроков: {len(players_out)}")
+    print(f"Готово. Сезон: 10, отсчёт с: {start_iso} (unix={season_start}), игроков: {len(players_out)}")
 
 
 if __name__ == "__main__":
