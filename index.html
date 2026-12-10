@@ -88,7 +88,6 @@
   .brand-mark {
     width: 34px;
     height: 34px;
-    border: 1px solid #262930;
     flex: none;
     display: grid;
     place-items: center;
@@ -104,6 +103,67 @@
     height: 100%;
     display: block;
   }
+  /* Акцентная линия слева и мягкий градиент у строки игрока при наведении курсора */
+  .player-row {
+    background-image: linear-gradient(90deg, rgba(255, 90, 31, 0.12), rgba(255, 90, 31, 0.035) 45%, rgba(255, 90, 31, 0));
+    background-repeat: no-repeat;
+    background-position: left center;
+    background-size: 0% 100%;
+    transition:
+      background-size 0.45s cubic-bezier(.22,.61,.21,1),
+      background-color 0.25s ease;
+  }
+  .player-row:hover {
+    background-size: 100% 100%;
+  }
+  .player-row td:first-child {
+    box-shadow: inset 3px 0 0 0 transparent;
+    transition: box-shadow 0.25s cubic-bezier(.22,.61,.21,1);
+  }
+  .player-row:hover td:first-child {
+    box-shadow: inset 3px 0 0 0 var(--accent);
+  }
+  /* Плавное появление блоков при загрузке страницы и при прокрутке */
+  .js .reveal {
+    opacity: 0;
+    transform: translateY(26px);
+    transition:
+      opacity 0.7s cubic-bezier(.22,.61,.21,1),
+      transform 0.7s cubic-bezier(.22,.61,.21,1);
+    transition-delay: var(--reveal-delay, 0s);
+    will-change: opacity, transform;
+  }
+  .js .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .js .reveal {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
+  /* Каскадное появление строк при смене фильтра или сортировке */
+  @keyframes altusRowIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  .row-enter {
+    animation: altusRowIn 0.4s cubic-bezier(.22,.61,.21,1) both;
+    animation-delay: var(--row-delay, 0s);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .row-enter {
+      animation: none;
+    }
+  }
   /* Чистый адаптивный холст под будущую визуализацию */
   #altusCanvas {
     display: block;
@@ -111,6 +171,7 @@
     height: 100%;
   }
 </style>
+<script>document.documentElement.classList.add("js");</script>
 </head>
 <body class="bg-white text-altus-textPrimary flex flex-col min-h-screen">
 
@@ -138,7 +199,7 @@
       <div class="flex items-center gap-3 sm:gap-5">
         <span id="liveSyncBadge" class="hidden md:inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.08em] uppercase text-altus-textOnDark2">
           <span class="w-1.5 h-1.5 bg-altus-accent rounded-full"></span>
-          <span>Season Calibration · Awaiting ./stats.json</span>
+          <span>Season Calibration · Awaiting FACEIT API</span>
         </span>
         <button id="copyTableBtn" type="button" class="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold uppercase tracking-[0.08em] bg-altus-darkCard hover:bg-altus-accent text-white hover:text-[#0F1012] border border-altus-borderDark hover:border-altus-accent transition-all rounded-sm cursor-pointer">
           <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -154,7 +215,7 @@
   <!-- ================= COMPACT HERO BANNER ================= -->
   <section id="top" class="bg-altus-dark text-white hero-grid-bg border-b border-altus-borderDark">
     <div class="max-w-[1280px] mx-auto px-4 sm:px-8 pt-12 pb-10 sm:pt-16 sm:pb-14">
-      <div class="inline-flex items-center gap-2.5 bg-altus-accent/15 border border-altus-accent/35 px-3.5 py-1.5 mb-5 rounded-sm">
+      <div class="reveal inline-flex items-center gap-2.5 bg-altus-accent/15 border border-altus-accent/35 px-3.5 py-1.5 mb-5 rounded-sm">
         <span class="w-1.5 h-1.5 bg-altus-accent"></span>
         <span class="text-[11px] font-semibold tracking-[0.08em] uppercase text-altus-accent">
           Counter-Strike 2 Division · Calibration Report
@@ -162,17 +223,17 @@
       </div>
 
       <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-        <div>
+        <div class="reveal" style="--reveal-delay:.12s">
           <h1 class="font-display font-bold uppercase text-4xl sm:text-6xl leading-[0.98] tracking-[-0.03em]">
             Altus Esports <span class="block sm:inline text-stroke">Stats</span>
           </h1>
           <p class="mt-4 text-sm sm:text-base text-altus-textOnDark2 border-l-2 border-altus-accent pl-4 max-w-xl">
-            Сводная таблица индивидуальных показателей основного состава и ротации за калибровочные матчи сезона FACEIT. Если статистика ещё не загружена, в ячейках отображается прочерк <span class="text-white font-semibold">-</span>.
+            Сводная таблица индивидуальных показателей основного состава и ротации за калибровочные матчи 10 сезона FACEIT. Если статистика ещё не загружена, в ячейках отображается прочерк <span class="text-white font-semibold">-</span>.
           </p>
         </div>
 
         <!-- Краткий паспорт калибровки -->
-        <div class="grid grid-cols-3 border border-white/15 bg-white/[0.03] rounded-sm shrink-0">
+        <div class="reveal grid grid-cols-3 border border-white/15 bg-white/[0.03] rounded-sm shrink-0" style="--reveal-delay:.24s">
           <div class="px-4 py-3 sm:px-5 sm:py-3.5 border-r border-white/10">
             <span class="block text-[10px] font-semibold tracking-[0.08em] uppercase text-altus-textOnDark2">Фулл-стак</span>
             <span class="block font-display font-bold text-lg sm:text-xl text-white num mt-0.5">5<em class="not-italic text-altus-accent">–</em>0</span>
@@ -195,7 +256,7 @@
     <div class="max-w-[1280px] mx-auto px-4 sm:px-8">
 
       <!-- Заголовок секции + фильтры -->
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+      <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
         <div>
           <p class="text-xs font-semibold tracking-[0.08em] uppercase text-altus-textSecondary">
             <span class="text-altus-accent">ALTUS /</span> Internal Performance Ledger
@@ -220,7 +281,7 @@
       </div>
 
       <!-- Контейнер таблицы -->
-      <div class="border border-altus-borderLight bg-white rounded-sm shadow-[0_16px_40px_-24px_rgba(17,18,20,0.18)] overflow-hidden">
+      <div class="reveal table-card border border-altus-borderLight bg-white rounded-sm shadow-[0_16px_40px_-24px_rgba(17,18,20,0.18)] overflow-hidden" style="--reveal-delay:.12s">
         <div class="overflow-x-auto table-scroll">
           <table class="w-full text-left border-collapse min-w-[880px]" id="statsTable">
             <thead>
@@ -279,7 +340,7 @@
         <div class="bg-altus-surface px-5 py-4 border-t border-altus-borderLight flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-altus-textSecondary">
           <div class="flex items-center gap-2">
             <span class="w-2 h-2 bg-altus-accent inline-block shrink-0"></span>
-            <span id="statsFooterNote">Источник: ./stats.json — если файл не загружен или данных нет, значения отображаются как "-".</span>
+            <span id="statsFooterNote">Источник: FACEIT API — если данных нет, значения отображаются как "-".</span>
           </div>
           <div id="rosterAverages" class="font-display font-semibold text-altus-textPrimary uppercase tracking-[0.04em] num shrink-0">
             Среднее по ростеру: <span class="text-altus-accent">-</span> Рейтинг · <span class="text-altus-accent">-</span> СУ/Р
@@ -288,7 +349,7 @@
       </div>
 
       <!-- ================= CLEAN EMPTY CANVAS SECTION ================= -->
-      <section aria-label="Canvas workspace" class="mt-12">
+      <section aria-label="Canvas workspace" class="reveal mt-12">
         <div class="border border-altus-borderLight bg-altus-surface rounded-sm overflow-hidden">
           <div class="h-64 sm:h-80 w-full">
             <canvas id="altusCanvas"></canvas>
@@ -328,6 +389,7 @@
     {
       nick: "Toyys007",
       fullName: "Евгений",
+      faceitUrl: "https://www.faceit.com/ru/players/Toyys007",
       group: "starter",
       statusLabel: "Starter",
       role: "IGL / Rifler",
@@ -529,21 +591,24 @@
         const assistsText = formatInt(p.assists);
         const kdText = formatFixed(p.kd, 2);
         const adrText = formatFixed(p.adr, 1);
+        // Для игроков с альтернативным ником в FACEIT (например, Admiral-UEB1) берём его основу
+        const faceitNick = p.altNick || p.nick;
+        const faceitHref = p.faceitUrl || `https://www.faceit.com/ru/players/${encodeURIComponent(faceitNick)}`;
 
         return `
-          <tr class="hover:bg-altus-surface/80 transition-colors group">
+          <tr data-faceit="${faceitHref}" class="player-row row-enter hover:bg-altus-surface/40 group cursor-pointer" style="--row-delay:${index * 45}ms">
             <td class="py-4 px-5 font-display font-bold text-sm text-altus-accent num">
               ${rankNum}
             </td>
             <td class="py-4 px-5">
               <div class="flex items-center gap-3">
-                <div class="w-9 h-9 p-1.5 bg-altus-dark grid place-items-center shrink-0 border border-altus-borderDark group-hover:border-altus-accent transition-colors">
-                  <svg class="w-full h-full block" xmlns="http://www.w3.org/2000/svg" viewBox="28 32 119 120">
-                    <path fill="#FF5A1F" d="M88 32 28 152 75 115 146 73 75 102 89 70Z" />
-                    <path fill="#C9420F" d="M88 32 28 152 58 128 89 70Z" />
+                <div class="w-9 h-9 p-2 rounded-lg bg-[#FF5A1F] grid place-items-center shrink-0 border border-[#FF8A5B] group-hover:border-white transition-colors">
+                  <svg viewBox="28 32 119 120" class="w-full h-full block" role="img" aria-label="ALTUS ESPORTS emblem">
+                    <path fill="#111214" d="M88 32 28 152 75 115 146 73 75 102 89 70Z" />
+                    <path fill="#08090B" d="M88 32 28 152 58 128 89 70Z" />
                     <path fill="#FFFFFF" d="M90 33v38l8 14 15-7Z" />
                     <path fill="#FFFFFF" d="M111 106l13-7 23 49-19-20-13-6-6-13Z" />
-                    <path fill="#FF5A1F" d="M101 124h16l11 5 19 23Z" />
+                    <path fill="#181A1F" d="M101 124h16l11 5 19 23Z" />
                   </svg>
                 </div>
                 <div>
@@ -746,6 +811,25 @@
     });
   });
 
+  // Клик по строке игрока — переход в профиль FACEIT по нику
+  tbody.addEventListener("click", (event) => {
+    const row = event.target.closest("tr[data-faceit]");
+    if (!row) return;
+    const href = row.getAttribute("data-faceit");
+    if (href) {
+      window.open(href, "_blank", "noopener,noreferrer");
+    }
+  });
+
+  // Клик по логотипу в шапке — плавный подъём в самый верх страницы
+  const brandLink = document.querySelector(".brand");
+  if (brandLink) {
+    brandLink.addEventListener("click", (event) => {
+      event.preventDefault();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+
   // Копирование текстовой таблицы для буфера обмена
   const copyBtn = document.getElementById("copyTableBtn");
   const toast = document.getElementById("toast");
@@ -776,6 +860,31 @@
     }
     document.body.removeChild(textArea);
   });
+
+  // Плавное появление блоков при прокрутке страницы
+  const revealEls = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window) {
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0, rootMargin: "0px 0px -40px 0px" });
+
+    revealEls.forEach(el => {
+      const rect = el.getBoundingClientRect();
+      // Блоки, уже видимые при загрузке, показываем сразу (в т.ч. элементы в самом низу страницы)
+      if (rect.top < window.innerHeight - 40) {
+        el.classList.add("is-visible");
+      } else {
+        revealObserver.observe(el);
+      }
+    });
+  } else {
+    revealEls.forEach(el => el.classList.add("is-visible"));
+  }
 
   // Адаптивная привязка размера пустого canvas без отрисовки фигур
   const canvas = document.getElementById("altusCanvas");
