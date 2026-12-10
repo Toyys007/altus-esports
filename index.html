@@ -685,15 +685,15 @@
         const labelSpan = syncBadgeEl.querySelector("span:last-child");
         const seasonTag = payload && payload.season ? `Season ${payload.season}` : "Live Stats";
         if (labelSpan) {
-          labelSpan.textContent = `${seasonTag} · Synced from ./stats.json`;
+          labelSpan.textContent = `${seasonTag} · Synced from FACEIT API`;
         }
       }
       if (footerNoteEl) {
-        footerNoteEl.textContent = "Данные синхронизированы с ./stats.json (сезон FACEIT).";
+        footerNoteEl.textContent = "Данные синхронизированы с FACEIT API (сезон FACEIT).";
       }
     } catch (err) {
       // Оставляем "-" по умолчанию, чтобы отсутствие или недоступность статистики было видно сразу
-      console.warn("Статистика из ./stats.json не загружена:", err);
+      console.warn("Статистика из FACEIT API не загружена:", err);
     }
   }
 
