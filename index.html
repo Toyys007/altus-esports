@@ -197,16 +197,20 @@
       </a>
 
       <div class="flex items-center gap-3 sm:gap-5">
+        <div class="inline-flex items-center border border-altus-borderDark rounded-sm overflow-hidden" role="group" aria-label="Язык / Language">
+          <button type="button" data-lang="ru" class="lang-btn px-2.5 py-2 text-xs font-semibold uppercase tracking-[0.06em] text-altus-textOnDark2 transition-colors cursor-pointer">RU</button>
+          <button type="button" data-lang="en" class="lang-btn px-2.5 py-2 text-xs font-semibold uppercase tracking-[0.06em] text-altus-textOnDark2 transition-colors cursor-pointer">EN</button>
+        </div>
         <span id="liveSyncBadge" class="hidden md:inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.08em] uppercase text-altus-textOnDark2">
           <span class="w-1.5 h-1.5 bg-altus-accent rounded-full"></span>
           <span>Season Calibration · Awaiting FACEIT API</span>
         </span>
-        <button id="copyTableBtn" type="button" class="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold uppercase tracking-[0.08em] bg-altus-darkCard hover:bg-altus-accent text-white hover:text-[#0F1012] border border-altus-borderDark hover:border-altus-accent transition-all rounded-sm cursor-pointer">
+        <button id="copyTableBtn" type="button" class="inline-flex items-center justify-center gap-2 min-w-[230px] px-3.5 py-2 text-xs font-semibold uppercase tracking-[0.08em] bg-altus-darkCard hover:bg-altus-accent text-white hover:text-[#0F1012] border border-altus-borderDark hover:border-altus-accent transition-all rounded-sm cursor-pointer">
           <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
             <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
           </svg>
-          <span id="copyBtnLabel">Скопировать сводку</span>
+          <span id="copyBtnLabel" data-i18n="copyBtn">Скопировать сводку</span>
         </button>
       </div>
     </div>
@@ -227,7 +231,7 @@
           <h1 class="font-display font-bold uppercase text-4xl sm:text-6xl leading-[0.98] tracking-[-0.03em]">
             Altus Esports <span class="block sm:inline text-stroke">Stats</span>
           </h1>
-          <p class="mt-4 text-sm sm:text-base text-altus-textOnDark2 border-l-2 border-altus-accent pl-4 max-w-xl">
+          <p class="mt-4 text-sm sm:text-base text-altus-textOnDark2 border-l-2 border-altus-accent pl-4 max-w-xl" data-i18n-html="heroText">
             Сводная таблица индивидуальных показателей основного состава и ротации за калибровочные матчи 10 сезона FACEIT. Если статистика ещё не загружена, в ячейках отображается прочерк <span class="text-white font-semibold">-</span>.
           </p>
         </div>
@@ -235,15 +239,15 @@
         <!-- Краткий паспорт калибровки -->
         <div class="reveal grid grid-cols-3 border border-white/15 bg-white/[0.03] rounded-sm shrink-0" style="--reveal-delay:.24s">
           <div class="px-4 py-3 sm:px-5 sm:py-3.5 border-r border-white/10">
-            <span class="block text-[10px] font-semibold tracking-[0.08em] uppercase text-altus-textOnDark2">Фулл-стак</span>
+            <span class="block text-[10px] font-semibold tracking-[0.08em] uppercase text-altus-textOnDark2" data-i18n="statFullStack">Фулл-стак</span>
             <span class="block font-display font-bold text-lg sm:text-xl text-white num mt-0.5">5<em class="not-italic text-altus-accent">–</em>0</span>
           </div>
           <div class="px-4 py-3 sm:px-5 sm:py-3.5 border-r border-white/10">
-            <span class="block text-[10px] font-semibold tracking-[0.08em] uppercase text-altus-textOnDark2">Маппул</span>
+            <span class="block text-[10px] font-semibold tracking-[0.08em] uppercase text-altus-textOnDark2" data-i18n="statMapPool">Маппул</span>
             <span class="block font-display font-bold text-lg sm:text-xl text-white mt-0.5">Anubis · Mirage</span>
           </div>
           <div class="px-4 py-3 sm:px-5 sm:py-3.5">
-            <span class="block text-[10px] font-semibold tracking-[0.08em] uppercase text-altus-textOnDark2">Регион</span>
+            <span class="block text-[10px] font-semibold tracking-[0.08em] uppercase text-altus-textOnDark2" data-i18n="statRegion">Регион</span>
             <span class="block font-display font-bold text-lg sm:text-xl text-white mt-0.5">Ukraine</span>
           </div>
         </div>
@@ -258,24 +262,24 @@
       <!-- Заголовок секции + фильтры -->
       <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
         <div>
-          <p class="text-xs font-semibold tracking-[0.08em] uppercase text-altus-textSecondary">
+          <p class="text-xs font-semibold tracking-[0.08em] uppercase text-altus-textSecondary" data-i18n-html="sectionEyebrow">
             <span class="text-altus-accent">ALTUS /</span> Internal Performance Ledger
           </p>
-          <h2 class="font-display font-bold uppercase text-3xl sm:text-5xl tracking-[-0.03em] leading-[1.05] mt-2">
+          <h2 class="font-display font-bold uppercase text-3xl sm:text-5xl tracking-[-0.03em] leading-[1.05] mt-2" data-i18n-html="sectionTitle">
             <span class="text-altus-accent">01 /</span> Сводная таблица
           </h2>
         </div>
 
         <!-- Переключатель фильтра статуса -->
-        <div class="inline-flex flex-wrap gap-1.5 bg-altus-surface p-1.5 border border-altus-borderLight rounded-sm self-start md:self-auto" role="group" aria-label="Фильтр состава">
+        <div class="inline-flex flex-wrap gap-1.5 bg-altus-surface p-1.5 border border-altus-borderLight rounded-sm self-start md:self-auto" role="group" aria-label="Фильтр состава" data-i18n-aria="filterAria">
           <button type="button" data-filter="all" class="filter-btn active px-3.5 py-2 text-xs font-semibold uppercase tracking-[0.06em] rounded-sm transition-colors bg-altus-dark text-white cursor-pointer">
-            Весь состав (7)
+            <span data-i18n="filterAll">Весь состав (7)</span>
           </button>
           <button type="button" data-filter="starter" class="filter-btn px-3.5 py-2 text-xs font-semibold uppercase tracking-[0.06em] rounded-sm transition-colors text-altus-textSecondary hover:text-altus-textPrimary cursor-pointer">
-            Основа · Starter (5)
+            <span data-i18n="filterStarter">Основа · Starter (5)</span>
           </button>
           <button type="button" data-filter="rotation" class="filter-btn px-3.5 py-2 text-xs font-semibold uppercase tracking-[0.06em] rounded-sm transition-colors text-altus-textSecondary hover:text-altus-textPrimary cursor-pointer">
-            Замены · Rotation (2)
+            <span data-i18n="filterRotation">Замены · Rotation (2)</span>
           </button>
         </div>
       </div>
@@ -291,40 +295,40 @@
                 </th>
                 <th data-sort="nick" class="sort-th py-4 px-5 text-[11px] font-semibold tracking-[0.08em] uppercase text-white cursor-pointer hover:text-altus-accent transition-colors">
                   <div class="flex items-center gap-1.5">
-                    <span>Игрок</span>
+                    <span data-i18n="thPlayer">Игрок</span>
                     <span class="sort-icon text-altus-textOnDark2 text-[10px]">↕</span>
                   </div>
                 </th>
                 <th class="py-4 px-5 text-[11px] font-semibold tracking-[0.08em] uppercase text-altus-textOnDark2">
-                  Статус и роль
+                  <span data-i18n="thStatus">Статус и роль</span>
                 </th>
                 <th data-sort="games" class="sort-th py-4 px-4 text-[11px] font-semibold tracking-[0.08em] uppercase text-white text-center cursor-pointer hover:text-altus-accent transition-colors">
                   <div class="inline-flex items-center justify-center gap-1.5">
-                    <span>Игр (В–П)</span>
+                    <span data-i18n="thGames">Игр (В–П)</span>
                     <span class="sort-icon text-altus-textOnDark2 text-[10px]">↕</span>
                   </div>
                 </th>
                 <th data-sort="rating" class="sort-th py-4 px-4 text-[11px] font-semibold tracking-[0.08em] uppercase text-altus-accent text-center cursor-pointer hover:text-white transition-colors">
                   <div class="inline-flex items-center justify-center gap-1.5">
-                    <span>Ср. рейтинг</span>
+                    <span data-i18n="thRating">Ср. рейтинг</span>
                     <span class="sort-icon text-altus-accent text-[10px]">↓</span>
                   </div>
                 </th>
                 <th data-sort="kills" class="sort-th py-4 px-4 text-[11px] font-semibold tracking-[0.08em] uppercase text-white text-center cursor-pointer hover:text-altus-accent transition-colors">
                   <div class="inline-flex items-center justify-center gap-1.5">
-                    <span>Всего У / С / А</span>
+                    <span data-i18n="thKda">Всего У / С / А</span>
                     <span class="sort-icon text-altus-textOnDark2 text-[10px]">↕</span>
                   </div>
                 </th>
                 <th data-sort="kd" class="sort-th py-4 px-4 text-[11px] font-semibold tracking-[0.08em] uppercase text-white text-center cursor-pointer hover:text-altus-accent transition-colors">
                   <div class="inline-flex items-center justify-center gap-1.5">
-                    <span>Сумм. У/С</span>
+                    <span data-i18n="thKd">Сумм. У/С</span>
                     <span class="sort-icon text-altus-textOnDark2 text-[10px]">↕</span>
                   </div>
                 </th>
                 <th data-sort="adr" class="sort-th py-4 px-5 text-[11px] font-semibold tracking-[0.08em] uppercase text-white text-right cursor-pointer hover:text-altus-accent transition-colors">
                   <div class="inline-flex items-center justify-end gap-1.5">
-                    <span>Ср. СУ/Р</span>
+                    <span data-i18n="thAdr">Ср. СУ/Р</span>
                     <span class="sort-icon text-altus-textOnDark2 text-[10px]">↕</span>
                   </div>
                 </th>
@@ -340,7 +344,7 @@
         <div class="bg-altus-surface px-5 py-4 border-t border-altus-borderLight flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-altus-textSecondary">
           <div class="flex items-center gap-2">
             <span class="w-2 h-2 bg-altus-accent inline-block shrink-0"></span>
-            <span id="statsFooterNote">Источник: FACEIT API — если данных нет, значения отображаются как "-".</span>
+            <span id="statsFooterNote" data-i18n="footerNote">Источник: FACEIT API — если данных нет, значения отображаются как "-".</span>
           </div>
           <div id="rosterAverages" class="font-display font-semibold text-altus-textPrimary uppercase tracking-[0.04em] num shrink-0">
             Среднее по ростеру: <span class="text-altus-accent">-</span> Рейтинг · <span class="text-altus-accent">-</span> СУ/Р
@@ -377,7 +381,7 @@
   <!-- Всплывающее уведомление о копировании -->
   <div id="toast" class="fixed bottom-5 right-5 z-50 bg-altus-dark text-white border border-altus-accent px-4 py-3 rounded-sm shadow-xl text-xs font-semibold uppercase tracking-[0.06em] flex items-center gap-2.5 translate-y-16 opacity-0 pointer-events-none transition-all duration-300">
     <span class="w-2 h-2 bg-altus-accent rounded-full"></span>
-    <span>Таблица скопирована в буфер обмена</span>
+    <span data-i18n="toastText">Таблица скопирована в буфер обмена</span>
   </div>
 
 <script>
@@ -389,6 +393,7 @@
     {
       nick: "Toyys007",
       fullName: "Евгений",
+      fullNameEn: "Evgeniy",
       faceitUrl: "https://www.faceit.com/ru/players/Toyys007",
       group: "starter",
       statusLabel: "Starter",
@@ -405,6 +410,7 @@
     {
       nick: "Comrad",
       fullName: "Давид",
+      fullNameEn: "David",
       group: "starter",
       statusLabel: "Starter",
       role: "Support / Rifler",
@@ -420,6 +426,7 @@
     {
       nick: "mushamihail",
       fullName: "Иван",
+      fullNameEn: "Ivan",
       group: "starter",
       statusLabel: "Starter",
       role: "Entry / Rifler",
@@ -435,6 +442,7 @@
     {
       nick: "zxcsufferd",
       fullName: "Константин",
+      fullNameEn: "Konstantin",
       group: "starter",
       statusLabel: "Starter",
       role: "Lurker / Rifler",
@@ -451,6 +459,7 @@
       nick: "Ice_k0t",
       altNick: "Admiral-UEB1",
       fullName: "Александр",
+      fullNameEn: "Aleksandr",
       group: "starter",
       statusLabel: "Starter",
       role: "Entry / Rifler",
@@ -466,6 +475,7 @@
     {
       nick: "D1MPLEY1",
       fullName: "Дмитрий",
+      fullNameEn: "Dmitriy",
       group: "rotation",
       statusLabel: "Stand-in",
       role: "AWPer / Rifler",
@@ -481,6 +491,7 @@
     {
       nick: "9_Shadow_9",
       fullName: "Никита",
+      fullNameEn: "Nikita",
       group: "rotation",
       statusLabel: "Substitute",
       role: "Support / Rifler",
@@ -499,10 +510,110 @@
   let currentFilter = "all";
   let sortKey = "rating";
   let sortAsc = false;
+  let statsSynced = false;
+  let currentLang = "ru";
+
+  // Словарь переводов интерфейса (RU / EN)
+  const I18N = {
+    ru: {
+      copyBtn: "Скопировать сводку",
+      heroText: 'Сводная таблица индивидуальных показателей основного состава и ротации за калибровочные матчи 10 сезона FACEIT. Если статистика ещё не загружена, в ячейках отображается прочерк <span class="text-white font-semibold">-</span>.',
+      statFullStack: "Фулл-стак",
+      statMapPool: "Маппул",
+      statRegion: "Регион",
+      sectionEyebrow: '<span class="text-altus-accent">ALTUS /</span> Internal Performance Ledger',
+      sectionTitle: '<span class="text-altus-accent">01 /</span> Сводная таблица',
+      filterAll: "Весь состав (7)",
+      filterStarter: "Основа · Starter (5)",
+      filterRotation: "Замены · Rotation (2)",
+      filterAria: "Фильтр состава",
+      thPlayer: "Игрок",
+      thStatus: "Статус и роль",
+      thGames: "Игр (В–П)",
+      thRating: "Ср. рейтинг",
+      thKda: "Всего У / С / А",
+      thKd: "Сумм. У/С",
+      thAdr: "Ср. СУ/Р",
+      footerNote: 'Источник: FACEIT API — если данных нет, значения отображаются как "-".',
+      footerNoteSynced: "Данные синхронизированы с FACEIT API (сезон FACEIT).",
+      toastText: "Таблица скопирована в буфер обмена",
+      avgRoster: (rating, adr) => `Среднее по ростеру: <span class="text-altus-accent">${rating}</span> Рейтинг · <span class="text-altus-accent">${adr}</span> СУ/Р`,
+      copyLabels: { games: "Игр", rating: "Рейтинг", kda: "У/С/А", kd: "У/С", adr: "СУ/Р" }
+    },
+    en: {
+      copyBtn: "Copy summary",
+      heroText: 'Summary of individual performance for the main roster and rotation across the FACEIT Season 10 calibration matches. If stats are not loaded yet, cells show a dash <span class="text-white font-semibold">-</span>.',
+      statFullStack: "Full stack",
+      statMapPool: "Map pool",
+      statRegion: "Region",
+      sectionEyebrow: '<span class="text-altus-accent">ALTUS /</span> Internal Performance Ledger',
+      sectionTitle: '<span class="text-altus-accent">01 /</span> Summary table',
+      filterAll: "Full roster (7)",
+      filterStarter: "Starters (5)",
+      filterRotation: "Rotation (2)",
+      filterAria: "Roster filter",
+      thPlayer: "Player",
+      thStatus: "Status & role",
+      thGames: "Games (W–L)",
+      thRating: "Avg rating",
+      thKda: "Total K / D / A",
+      thKd: "Total K/D",
+      thAdr: "Avg ADR",
+      footerNote: 'Source: FACEIT API — missing values are shown as "-".',
+      footerNoteSynced: "Data synced from the FACEIT API (FACEIT season).",
+      toastText: "Table copied to clipboard",
+      avgRoster: (rating, adr) => `Roster average: <span class="text-altus-accent">${rating}</span> rating · <span class="text-altus-accent">${adr}</span> ADR`,
+      copyLabels: { games: "Games", rating: "Rating", kda: "K/D/A", kd: "K/D", adr: "ADR" }
+    }
+  };
+
+  function t() {
+    return I18N[currentLang] || I18N.ru;
+  }
+
+  // Имя игрока в зависимости от выбранного языка
+  function displayName(player) {
+    return currentLang === "en" ? (player.fullNameEn || player.fullName) : player.fullName;
+  }
+
+  function applyLanguage(lang) {
+    currentLang = I18N[lang] ? lang : "ru";
+    document.documentElement.lang = currentLang;
+    const dict = t();
+
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+      const key = el.getAttribute("data-i18n");
+      if (typeof dict[key] === "string") el.textContent = dict[key];
+    });
+    document.querySelectorAll("[data-i18n-html]").forEach(el => {
+      const key = el.getAttribute("data-i18n-html");
+      if (typeof dict[key] === "string") el.innerHTML = dict[key];
+    });
+    document.querySelectorAll("[data-i18n-aria]").forEach(el => {
+      const key = el.getAttribute("data-i18n-aria");
+      if (typeof dict[key] === "string") el.setAttribute("aria-label", dict[key]);
+    });
+
+    langBtns.forEach(btn => {
+      const isActive = btn.getAttribute("data-lang") === currentLang;
+      btn.classList.toggle("bg-altus-accent", isActive);
+      btn.classList.toggle("text-white", isActive);
+      btn.classList.toggle("text-altus-textOnDark2", !isActive);
+    });
+
+    if (footerNoteEl) {
+      footerNoteEl.textContent = statsSynced ? dict.footerNoteSynced : dict.footerNote;
+    }
+
+    try { localStorage.setItem("altusLang", currentLang); } catch (err) {}
+
+    renderTable();
+  }
 
   const tbody = document.getElementById("statsBody");
   const filterBtns = document.querySelectorAll(".filter-btn");
   const sortHeaders = document.querySelectorAll(".sort-th");
+  const langBtns = document.querySelectorAll(".lang-btn");
   const averagesEl = document.getElementById("rosterAverages");
   const syncBadgeEl = document.getElementById("liveSyncBadge");
   const footerNoteEl = document.getElementById("statsFooterNote");
@@ -543,7 +654,7 @@
       ? (adrPlayers.reduce((acc, p) => acc + p.adr, 0) / adrPlayers.length).toFixed(1)
       : "-";
 
-    averagesEl.innerHTML = `Среднее по ростеру: <span class="text-altus-accent">${avgRating}</span> Рейтинг · <span class="text-altus-accent">${avgAdr}</span> СУ/Р`;
+    averagesEl.innerHTML = t().avgRoster(avgRating, avgAdr);
   }
 
   function renderTable() {
@@ -618,7 +729,7 @@
                     ${p.nick}${altNickHtml}
                   </div>
                   <div class="text-xs font-medium text-altus-textSecondary mt-0.5">
-                    ${p.fullName}
+                    ${displayName(p)}
                   </div>
                 </div>
               </div>
@@ -755,8 +866,9 @@
           labelSpan.textContent = `${seasonTag} · Synced from FACEIT API`;
         }
       }
+      statsSynced = true;
       if (footerNoteEl) {
-        footerNoteEl.textContent = "Данные синхронизированы с FACEIT API (сезон FACEIT).";
+        footerNoteEl.textContent = t().footerNoteSynced;
       }
     } catch (err) {
       // Оставляем "-" по умолчанию, чтобы отсутствие или недоступность статистики было видно сразу
@@ -813,6 +925,11 @@
     });
   });
 
+  // Переключение языка интерфейса (RU / EN)
+  langBtns.forEach(btn => {
+    btn.addEventListener("click", () => applyLanguage(btn.getAttribute("data-lang")));
+  });
+
   // Клик по строке игрока — переход в профиль FACEIT по нику
   tbody.addEventListener("click", (event) => {
     const row = event.target.closest("tr[data-faceit]");
@@ -837,11 +954,12 @@
   const toast = document.getElementById("toast");
 
   copyBtn.addEventListener("click", () => {
+    const L = t().copyLabels;
     const lines = [
       "ALTUS ESPORTS // CALIBRATION STATS",
       "------------------------------------------------------------",
       ...rosterStats.map(p =>
-        `${p.nick} (${p.fullName}) | ${p.statusLabel} • ${p.role} | Игр: ${formatInt(p.games)} (${p.record || "-"}) | Рейтинг: ${formatFixed(p.rating, 2)} | У/С/А: ${formatInt(p.kills)}/${formatInt(p.deaths)}/${formatInt(p.assists)} | У/С: ${formatFixed(p.kd, 2)} | СУ/Р: ${formatFixed(p.adr, 1)}`
+        `${p.nick} (${displayName(p)}) | ${p.statusLabel} • ${p.role} | ${L.games}: ${formatInt(p.games)} (${p.record || "-"}) | ${L.rating}: ${formatFixed(p.rating, 2)} | ${L.kda}: ${formatInt(p.kills)}/${formatInt(p.deaths)}/${formatInt(p.assists)} | ${L.kd}: ${formatFixed(p.kd, 2)} | ${L.adr}: ${formatFixed(p.adr, 1)}`
       )
     ];
 
@@ -906,8 +1024,12 @@
   window.addEventListener("resize", resizeCanvas);
   resizeCanvas();
 
-  // Сначала рендерим "-" по умолчанию, затем пытаемся подтянуть ./stats.json
-  renderTable();
+  // Применяем выбранный ранее язык, затем пытаемся подтянуть ./stats.json
+  let initialLang = "ru";
+  try {
+    initialLang = localStorage.getItem("altusLang") || "ru";
+  } catch (err) {}
+  applyLanguage(initialLang);
   loadStatsFromJson();
 })();
 </script>
