@@ -520,13 +520,15 @@
   }
 
   function getStatusBadge(player) {
+    // Сплошная заливка своим цветом у каждого статуса, белый текст, одинаковая ширина
+    const base = "inline-flex items-center justify-center shrink-0 min-w-[92px] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.08em] text-white rounded-sm";
     if (player.statusLabel === "Starter") {
-      return `<span class="inline-block px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.08em] bg-altus-accent/12 text-altus-accent border border-altus-accent/35 rounded-sm">Starter</span>`;
+      return `<span class="${base} bg-altus-accent border border-altus-accent">Starter</span>`;
     }
     if (player.statusLabel === "Stand-in") {
-      return `<span class="inline-block px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.08em] bg-altus-dark text-white border border-altus-borderDark rounded-sm">Stand-in</span>`;
+      return `<span class="${base} bg-altus-dark border border-altus-borderDark">Stand-in</span>`;
     }
-    return `<span class="inline-block px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.08em] bg-altus-surface text-altus-textSecondary border border-altus-borderLight rounded-sm">Substitute</span>`;
+    return `<span class="${base} bg-altus-textSecondary border border-altus-textSecondary">Substitute</span>`;
   }
 
   function updateAveragesFooter() {
@@ -622,9 +624,9 @@
               </div>
             </td>
             <td class="py-4 px-5">
-              <div class="flex flex-wrap items-center gap-2">
+              <div class="flex items-center gap-2">
                 ${getStatusBadge(p)}
-                <span class="text-xs font-semibold uppercase tracking-[0.06em] text-altus-textSecondary">
+                <span class="text-xs font-semibold uppercase tracking-[0.06em] text-altus-textSecondary whitespace-nowrap">
                   ${p.role}
                 </span>
               </div>
