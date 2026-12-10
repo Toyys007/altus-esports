@@ -104,6 +104,12 @@
     height: 100%;
     display: block;
   }
+  /* Чистый адаптивный холст под будущую визуализацию */
+  #altusCanvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
 </style>
 </head>
 <body class="bg-white text-altus-textPrimary flex flex-col min-h-screen">
@@ -130,9 +136,9 @@
       </a>
 
       <div class="flex items-center gap-3 sm:gap-5">
-        <span class="hidden md:inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.08em] uppercase text-altus-textOnDark2">
+        <span id="liveSyncBadge" class="hidden md:inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.08em] uppercase text-altus-textOnDark2">
           <span class="w-1.5 h-1.5 bg-altus-accent rounded-full"></span>
-          Season Calibration · Dec 2026
+          <span>Season Calibration · Awaiting ./stats.json</span>
         </span>
         <button id="copyTableBtn" type="button" class="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold uppercase tracking-[0.08em] bg-altus-darkCard hover:bg-altus-accent text-white hover:text-[#0F1012] border border-altus-borderDark hover:border-altus-accent transition-all rounded-sm cursor-pointer">
           <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -161,7 +167,7 @@
             Altus Esports <span class="block sm:inline text-stroke">Stats</span>
           </h1>
           <p class="mt-4 text-sm sm:text-base text-altus-textOnDark2 border-l-2 border-altus-accent pl-4 max-w-xl">
-            Сводная таблица индивидуальных показателей основного состава и ротации за первые дни калибровки нового сезона FACEIT (9–10 декабря).
+            Сводная таблица индивидуальных показателей основного состава и ротации за калибровочные матчи сезона FACEIT. Если статистика ещё не загружена, в ячейках отображается прочерк <span class="text-white font-semibold">-</span>.
           </p>
         </div>
 
@@ -273,20 +279,52 @@
         <div class="bg-altus-surface px-5 py-4 border-t border-altus-borderLight flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-altus-textSecondary">
           <div class="flex items-center gap-2">
             <span class="w-2 h-2 bg-altus-accent inline-block shrink-0"></span>
-            <span>Учтены все командные калибровочные матчи 9–10 декабря (включая карту Nuke в неполном составе).</span>
+            <span id="statsFooterNote">Источник: ./stats.json — если файл не загружен или данных нет, значения отображаются как "-".</span>
           </div>
-          <div class="font-display font-semibold text-altus-textPrimary uppercase tracking-[0.04em] num shrink-0" id="rosterAveragesSummary">
-            Среднее по ростеру: <span class="text-altus-accent" id="avgRatingText">-</span> Рейтинг · <span class="text-altus-accent" id="avgAdrText">-</span> СУ/Р
+          <div id="rosterAverages" class="font-display font-semibold text-altus-textPrimary uppercase tracking-[0.04em] num shrink-0">
+            Среднее по ростеру: <span class="text-altus-accent">-</span> Рейтинг · <span class="text-altus-accent">-</span> СУ/Р
           </div>
         </div>
       </div>
+
+      <!-- ================= CLEAN EMPTY CANVAS SECTION ================= -->
+      <section aria-label="Canvas workspace" class="mt-12">
+        <div class="border border-altus-borderLight bg-altus-surface rounded-sm overflow-hidden">
+          <div class="h-64 sm:h-80 w-full">
+            <canvas id="altusCanvas"></canvas>
+          </div>
+        </div>
+      </section>
 
     </div>
   </main>
 
   <!-- ================= FOOTER ================= -->
-  // Данные игроков ALTUS ESPORTS: если ./stats.json не подгрузился или данных нет — в ячейках статы будет "-"
-  const rosterStats = [
+  <footer class="bg-altus-dark text-white border-t border-altus-borderDark pt-14 pb-9">
+    <div class="max-w-[1280px] mx-auto px-4 sm:px-8">
+      <p class="font-display font-bold uppercase text-4xl sm:text-7xl leading-[0.96] tracking-[-0.03em] flex flex-wrap gap-x-4 select-none">
+        <span class="text-white">Altus</span><span class="footer-stroke">Esports</span>
+      </p>
+      <div class="h-px bg-altus-borderDark my-8"></div>
+      <div class="flex flex-col sm:flex-row justify-between gap-2 text-xs font-medium tracking-[0.06em] uppercase text-altus-textOnDark2">
+        <span>ALTUS ESPORTS © 2026 <span class="text-altus-accent">·</span> Internal Team Environment</span>
+        <span>Counter-Strike 2 <span class="text-altus-accent">·</span> Ukraine</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Всплывающее уведомление о копировании -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 bg-altus-dark text-white border border-altus-accent px-4 py-3 rounded-sm shadow-xl text-xs font-semibold uppercase tracking-[0.06em] flex items-center gap-2.5 translate-y-16 opacity-0 pointer-events-none transition-all duration-300">
+    <span class="w-2 h-2 bg-altus-accent rounded-full"></span>
+    <span>Таблица скопирована в буфер обмена</span>
+  </div>
+
+<script>
+(function () {
+  "use strict";
+
+  // Базовый ростер: числовые поля по умолчанию null -> отображаются как "-" до загрузки ./stats.json
+  const defaultRoster = [
     {
       nick: "Toyys007",
       fullName: "Евгений",
@@ -395,6 +433,7 @@
     }
   ];
 
+  let rosterStats = defaultRoster.map(item => ({ ...item }));
   let currentFilter = "all";
   let sortKey = "rating";
   let sortAsc = false;
@@ -402,11 +441,20 @@
   const tbody = document.getElementById("statsBody");
   const filterBtns = document.querySelectorAll(".filter-btn");
   const sortHeaders = document.querySelectorAll(".sort-th");
-  const avgRatingText = document.getElementById("avgRatingText");
-  const avgAdrText = document.getElementById("avgAdrText");
+  const averagesEl = document.getElementById("rosterAverages");
+  const syncBadgeEl = document.getElementById("liveSyncBadge");
+  const footerNoteEl = document.getElementById("statsFooterNote");
 
   function hasNumber(val) {
     return typeof val === "number" && Number.isFinite(val);
+  }
+
+  function formatFixed(val, digits) {
+    return hasNumber(val) ? val.toFixed(digits) : "-";
+  }
+
+  function formatInt(val) {
+    return hasNumber(val) ? String(Math.round(val)) : "-";
   }
 
   function getStatusBadge(player) {
@@ -419,21 +467,19 @@
     return `<span class="inline-block px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.08em] bg-altus-surface text-altus-textSecondary border border-altus-borderLight rounded-sm">Substitute</span>`;
   }
 
-  function updateAveragesSummary(list) {
-    const ratingItems = list.filter(p => hasNumber(p.rating));
-    const adrItems = list.filter(p => hasNumber(p.adr));
+  function updateAveragesFooter() {
+    const ratedPlayers = rosterStats.filter(p => hasNumber(p.rating));
+    const adrPlayers = rosterStats.filter(p => hasNumber(p.adr));
 
-    if (avgRatingText) {
-      avgRatingText.textContent = ratingItems.length > 0
-        ? (ratingItems.reduce((acc, p) => acc + p.rating, 0) / ratingItems.length).toFixed(2)
-        : "-";
-    }
+    const avgRating = ratedPlayers.length > 0
+      ? (ratedPlayers.reduce((acc, p) => acc + p.rating, 0) / ratedPlayers.length).toFixed(2)
+      : "-";
 
-    if (avgAdrText) {
-      avgAdrText.textContent = adrItems.length > 0
-        ? (adrItems.reduce((acc, p) => acc + p.adr, 0) / adrItems.length).toFixed(1)
-        : "-";
-    }
+    const avgAdr = adrPlayers.length > 0
+      ? (adrPlayers.reduce((acc, p) => acc + p.adr, 0) / adrPlayers.length).toFixed(1)
+      : "-";
+
+    averagesEl.innerHTML = `Среднее по ростеру: <span class="text-altus-accent">${avgRating}</span> Рейтинг · <span class="text-altus-accent">${avgAdr}</span> СУ/Р`;
   }
 
   function renderTable() {
@@ -443,27 +489,30 @@
         return p.group === currentFilter;
       });
 
-      updateAveragesSummary(filtered);
-
       const sorted = [...filtered].sort((a, b) => {
-        let valA = a[sortKey];
-        let valB = b[sortKey];
-        const emptyA = valA === null || valA === undefined || valA === "";
-        const emptyB = valB === null || valB === undefined || valB === "";
-        if (emptyA && emptyB) return 0;
-        if (emptyA) return 1;
-        if (emptyB) return -1;
+        const valA = a[sortKey];
+        const valB = b[sortKey];
 
-        if (typeof valA === "string") {
-          return sortAsc ? valA.localeCompare(valB) : valB.localeCompare(valA);
+        if (typeof valA === "string" || typeof valB === "string") {
+          const strA = String(valA ?? "");
+          const strB = String(valB ?? "");
+          if (!strA && !strB) return 0;
+          if (!strA) return 1;
+          if (!strB) return -1;
+          return sortAsc ? strA.localeCompare(strB) : strB.localeCompare(strA);
         }
-        return sortAsc ? valA - valB : valB - valA;
+
+        const numA = hasNumber(valA) ? valA : -Infinity;
+        const numB = hasNumber(valB) ? valB : -Infinity;
+        if (numA === -Infinity && numB === -Infinity) return 0;
+        if (numA === -Infinity) return 1;
+        if (numB === -Infinity) return -1;
+        return sortAsc ? numA - numB : numB - numA;
       });
 
       tbody.innerHTML = sorted.map((p, index) => {
         const rankNum = String(index + 1).padStart(2, "0");
-        const hasRating = hasNumber(p.rating);
-        const isTopRating = hasRating && p.rating >= 1.30;
+        const isTopRating = hasNumber(p.rating) && p.rating >= 1.30;
         const ratingBadgeClass = isTopRating
           ? "bg-altus-accent text-white"
           : "bg-altus-surface text-altus-textPrimary border border-altus-borderLight";
@@ -472,17 +521,14 @@
           ? `<span class="text-xs font-normal text-altus-textSecondary ml-1">(${p.altNick})</span>`
           : "";
 
-        const gamesDisplay = hasNumber(p.games) ? p.games : "-";
-        const recordDisplay = p.record ? `(${p.record})` : "(-)";
-        const ratingDisplay = hasRating ? p.rating.toFixed(2) : "-";
-
-        const hasKda = hasNumber(p.kills) && hasNumber(p.deaths) && hasNumber(p.assists);
-        const kdaHtml = hasKda
-          ? `<span>${p.kills}</span><span class="text-altus-textSecondary mx-0.5">/</span><span>${p.deaths}</span><span class="text-altus-textSecondary mx-0.5">/</span><span>${p.assists}</span>`
-          : `<span>- / - / -</span>`;
-
-        const kdDisplay = hasNumber(p.kd) ? p.kd.toFixed(2) : "-";
-        const adrDisplay = hasNumber(p.adr) ? p.adr.toFixed(1) : "-";
+        const gamesText = formatInt(p.games);
+        const recordText = p.record ? `(${p.record})` : "(-)";
+        const ratingText = formatFixed(p.rating, 2);
+        const killsText = formatInt(p.kills);
+        const deathsText = formatInt(p.deaths);
+        const assistsText = formatInt(p.assists);
+        const kdText = formatFixed(p.kd, 2);
+        const adrText = formatFixed(p.adr, 1);
 
         return `
           <tr class="hover:bg-altus-surface/80 transition-colors group">
@@ -519,79 +565,135 @@
               </div>
             </td>
             <td class="py-4 px-4 text-center num">
-              <span class="font-display font-bold text-altus-textPrimary">${gamesDisplay}</span>
-              <span class="text-xs font-medium text-altus-textSecondary ml-1">${recordDisplay}</span>
+              <span class="font-display font-bold text-altus-textPrimary">${gamesText}</span>
+              <span class="text-xs font-medium text-altus-textSecondary ml-1">${recordText}</span>
             </td>
             <td class="py-4 px-4 text-center num">
               <span class="inline-block min-w-[54px] px-2.5 py-1 font-display font-bold text-sm rounded-sm ${ratingBadgeClass}">
-                ${ratingDisplay}
+                ${ratingText}
               </span>
             </td>
             <td class="py-4 px-4 text-center font-medium text-altus-textPrimary num">
-              ${kdaHtml}
+              <span>${killsText}</span>
+              <span class="text-altus-textSecondary mx-0.5">/</span>
+              <span>${deathsText}</span>
+              <span class="text-altus-textSecondary mx-0.5">/</span>
+              <span>${assistsText}</span>
             </td>
             <td class="py-4 px-4 text-center font-display font-bold text-altus-textPrimary num">
-              ${kdDisplay}
+              ${kdText}
             </td>
             <td class="py-4 px-5 text-right font-display font-bold text-altus-textPrimary num">
-              ${adrDisplay}
+              ${adrText}
             </td>
           </tr>
         `;
       }).join("");
+
+      updateAveragesFooter();
     } catch (err) {
       console.error("Ошибка при отрисовке таблицы:", err);
     }
   }
 
-  // Загрузка живой статистики из ./stats.json, если файл существует и содержит данные игроков
-  async function loadLiveStats() {
+  async function loadStatsFromJson() {
     try {
-      const response = await fetch("./stats.json?v=" + Date.now(), { cache: "no-store" });
-      if (!response.ok) return;
-      const data = await response.json();
-      if (!data || !Array.isArray(data.players) || data.players.length === 0) return;
-
-      const byNick = new Map(
-        data.players
-          .filter(item => item && item.nick)
-          .map(item => [String(item.nick).toLowerCase(), item])
-      );
-
-      for (let i = 0; i < rosterStats.length; i++) {
-        const current = rosterStats[i];
-        const found = byNick.get(String(current.nick).toLowerCase());
-        if (!found) continue;
-
-        const hasApiData =
-          typeof found.games === "number" ||
-          typeof found.rating === "number" ||
-          typeof found.kills === "number" ||
-          typeof found.kd === "number" ||
-          typeof found.adr === "number";
-
-        if (!hasApiData) continue;
-
-        rosterStats[i] = {
-          ...current,
-          fullName: found.fullName || current.fullName,
-          group: found.group || current.group,
-          statusLabel: found.statusLabel || current.statusLabel,
-          role: found.role || current.role,
-          games: typeof found.games === "number" ? found.games : null,
-          record: found.record || null,
-          rating: typeof found.rating === "number" ? found.rating : null,
-          kills: typeof found.kills === "number" ? found.kills : null,
-          deaths: typeof found.deaths === "number" ? found.deaths : null,
-          assists: typeof found.assists === "number" ? found.assists : null,
-          kd: typeof found.kd === "number" ? found.kd : null,
-          adr: typeof found.adr === "number" ? found.adr : null
-        };
+      const response = await fetch("./stats.json?ts=" + Date.now(), { cache: "no-store" });
+      if (!response.ok) {
+        throw new Error("HTTP " + response.status);
       }
 
+      const payload = await response.json();
+      const playersList = Array.isArray(payload) ? payload : payload?.players;
+      if (!Array.isArray(playersList) || playersList.length === 0) {
+        throw new Error("Empty players array");
+      }
+
+      const byNick = new Map();
+      playersList.forEach(item => {
+        if (item && item.nick) {
+          byNick.set(String(item.nick).toLowerCase(), item);
+        }
+      });
+
+      let anyLoaded = false;
+      const merged = defaultRoster.map(base => {
+        const src = byNick.get(base.nick.toLowerCase());
+        if (!src) return { ...base };
+
+        const gamesVal = hasNumber(Number(src.games)) && src.games !== null && src.games !== ""
+          ? Number(src.games)
+          : null;
+        const ratingVal = hasNumber(Number(src.rating)) && src.rating !== null && src.rating !== ""
+          ? Number(src.rating)
+          : null;
+        const killsVal = hasNumber(Number(src.kills)) && src.kills !== null && src.kills !== ""
+          ? Number(src.kills)
+          : null;
+        const deathsVal = hasNumber(Number(src.deaths)) && src.deaths !== null && src.deaths !== ""
+          ? Number(src.deaths)
+          : null;
+        const assistsVal = hasNumber(Number(src.assists)) && src.assists !== null && src.assists !== ""
+          ? Number(src.assists)
+          : null;
+        const kdVal = hasNumber(Number(src.kd)) && src.kd !== null && src.kd !== ""
+          ? Number(src.kd)
+          : null;
+        const adrVal = hasNumber(Number(src.adr)) && src.adr !== null && src.adr !== ""
+          ? Number(src.adr)
+          : null;
+        const recordVal = src.record ? String(src.record) : null;
+
+        if (
+          gamesVal !== null ||
+          ratingVal !== null ||
+          killsVal !== null ||
+          deathsVal !== null ||
+          assistsVal !== null ||
+          kdVal !== null ||
+          adrVal !== null ||
+          recordVal !== null
+        ) {
+          anyLoaded = true;
+        }
+
+        return {
+          ...base,
+          fullName: src.fullName || base.fullName,
+          role: src.role || base.role,
+          statusLabel: src.statusLabel || base.statusLabel,
+          group: src.group || base.group,
+          games: gamesVal,
+          record: recordVal,
+          rating: ratingVal,
+          kills: killsVal,
+          deaths: deathsVal,
+          assists: assistsVal,
+          kd: kdVal,
+          adr: adrVal
+        };
+      });
+
+      if (!anyLoaded) {
+        return;
+      }
+
+      rosterStats = merged;
       renderTable();
+
+      if (syncBadgeEl) {
+        const labelSpan = syncBadgeEl.querySelector("span:last-child");
+        const seasonTag = payload && payload.season ? `Season ${payload.season}` : "Live Stats";
+        if (labelSpan) {
+          labelSpan.textContent = `${seasonTag} · Synced from ./stats.json`;
+        }
+      }
+      if (footerNoteEl) {
+        footerNoteEl.textContent = "Данные синхронизированы с ./stats.json (сезон FACEIT).";
+      }
     } catch (err) {
-      console.warn("Не удалось подгрузить ./stats.json, остаются прочерки '-':", err);
+      // Оставляем "-" по умолчанию, чтобы отсутствие или недоступность статистики было видно сразу
+      console.warn("Статистика из ./stats.json не загружена:", err);
     }
   }
 
@@ -644,25 +746,17 @@
     });
   });
 
-  // Копирование текстовой таблицы для Discord
+  // Копирование текстовой таблицы для буфера обмена
   const copyBtn = document.getElementById("copyTableBtn");
   const toast = document.getElementById("toast");
 
   copyBtn.addEventListener("click", () => {
     const lines = [
-      "ALTUS ESPORTS // CALIBRATION STATS (DEC 2026)",
+      "ALTUS ESPORTS // CALIBRATION STATS",
       "------------------------------------------------------------",
-      ...rosterStats.map(p => {
-        const g = hasNumber(p.games) ? p.games : "-";
-        const rec = p.record || "-";
-        const r = hasNumber(p.rating) ? p.rating.toFixed(2) : "-";
-        const k = hasNumber(p.kills) ? p.kills : "-";
-        const d = hasNumber(p.deaths) ? p.deaths : "-";
-        const a = hasNumber(p.assists) ? p.assists : "-";
-        const kd = hasNumber(p.kd) ? p.kd.toFixed(2) : "-";
-        const adr = hasNumber(p.adr) ? p.adr.toFixed(1) : "-";
-        return `${p.nick} (${p.fullName}) | ${p.statusLabel} • ${p.role} | Игр: ${g} (${rec}) | Рейтинг: ${r} | У/С/А: ${k}/${d}/${a} | У/С: ${kd} | СУ/Р: ${adr}`;
-      })
+      ...rosterStats.map(p =>
+        `${p.nick} (${p.fullName}) | ${p.statusLabel} • ${p.role} | Игр: ${formatInt(p.games)} (${p.record || "-"}) | Рейтинг: ${formatFixed(p.rating, 2)} | У/С/А: ${formatInt(p.kills)}/${formatInt(p.deaths)}/${formatInt(p.assists)} | У/С: ${formatFixed(p.kd, 2)} | СУ/Р: ${formatFixed(p.adr, 1)}`
+      )
     ];
 
     const textArea = document.createElement("textarea");
@@ -683,9 +777,27 @@
     document.body.removeChild(textArea);
   });
 
-  // Первичная отрисовка с прочерками '-' и попытка подтянуть живой ./stats.json
+  // Адаптивная привязка размера пустого canvas без отрисовки фигур
+  const canvas = document.getElementById("altusCanvas");
+  function resizeCanvas() {
+    if (!canvas || !canvas.parentElement) return;
+    const rect = canvas.parentElement.getBoundingClientRect();
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+    canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+    const ctx = canvas.getContext("2d");
+    if (ctx) {
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, rect.width, rect.height);
+    }
+  }
+
+  window.addEventListener("resize", resizeCanvas);
+  resizeCanvas();
+
+  // Сначала рендерим "-" по умолчанию, затем пытаемся подтянуть ./stats.json
   renderTable();
-  loadLiveStats();
+  loadStatsFromJson();
 })();
 </script>
 </body>
