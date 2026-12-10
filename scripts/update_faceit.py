@@ -11,6 +11,7 @@ API_KEY = os.environ.get("FACEIT_API_KEY", "").strip()
 BASE_URL = "https://open.faceit.com/data/v4"
 STATS_PATH = Path("stats.json")
 
+# 9 декабря 2026, 00:00:00 UTC по умолчанию (можно переопределить через SEASON_10_START_UNIX)
 DEFAULT_SEASON_10_START = int(datetime(2026, 12, 9, 0, 0, tzinfo=timezone.utc).timestamp())
 
 ROSTER = [
@@ -67,11 +68,13 @@ ROSTER = [
 ]
 
 
-def get_season_start() -> int:
-    raw = os.environ.get("SEASON_10_START_UNIX", "").strip()
-    if raw:
-        return int(raw)
-    return DEFAULT_SEASON_10_START
+def get_season_bounds() -> tuple[int, int | None]:
+    raw_start = os.environ.get("SEASON_10_START_UNIX", "").strip()
+    start_ts = int(raw_start) if raw_start else DEFAULT_SEASON_10_START
+
+    raw_end = os.environ.get("SEASON_10_END_UNIX", "").strip()
+    end_ts = int(raw_end) if raw_end else None
+    return start_ts, end_ts
 
 
 def faceit_get(path: str, allow_404: bool = False) -> dict | None:
@@ -82,7 +85,7 @@ def faceit_get(path: str, allow_404: bool = False) -> dict | None:
         headers={
             "Authorization": f"Bearer {API_KEY}",
             "Accept": "application/json",
-            "User-Agent": "ALTUS-ESPORTS-Season10-Updater/1.0",
+            "User-Agent": "ALTUS-ESPORTS-Season10-Updater/1.1",
         },
     )
     try:
@@ -110,6 +113,21 @@ def resolve_player_id(member: dict, cached_player: dict | None) -> str:
             return str(data["player_id"])
 
     raise RuntimeError(f"Не найден игрок на FACEIT: {candidates}")
+
+
+def extract_match_timestamp(item: dict) -> int:
+    for key in ("finished_at", "started_at", "game_start_at", "configured_at"):
+        val = item.get(key)
+        if val is not None:
+            try:
+                ts = int(val)
+                if ts > 10_000_000_000:
+                    ts //= 1000
+                if ts > 0:
+                    return ts
+            except (ValueError, TypeError):
+                continue
+    return 0
 
 
 def extract_match_player_stats(stats_payload: dict, player_id: str) -> dict | None:
@@ -143,7 +161,9 @@ def extract_match_player_stats(stats_payload: dict, player_id: str) -> dict | No
 
 
 def main() -> None:
-    season_start = get_season_start()
+    season_start, season_end = get_season_bounds()
+    now_ts = int(time.time())
+    upper_ts = season_end if season_end is not None else now_ts
 
     existing = {}
     if STATS_PATH.exists():
@@ -167,15 +187,21 @@ def main() -> None:
         player_id = resolve_player_id(member, prev)
 
         history = faceit_get(
-            f"/players/{player_id}/history?game=cs2&from={season_start}&limit=100"
+            f"/players/{player_id}/history?game=cs2&from={season_start}&to={upper_ts}&limit=100"
         ) or {}
         raw_items = history.get("items", [])
 
         season_matches = []
         for item in raw_items:
-            ts = int(item.get("finished_at") or item.get("started_at") or 0)
-            if ts >= season_start and item.get("match_id"):
-                season_matches.append((ts, str(item["match_id"])))
+            mid = item.get("match_id")
+            if not mid:
+                continue
+            ts = extract_match_timestamp(item)
+            if ts < season_start:
+                continue
+            if season_end is not None and ts > season_end:
+                continue
+            season_matches.append((ts, str(mid)))
 
         seen_ids = set()
         ordered_matches = []
@@ -248,24 +274,17 @@ def main() -> None:
 
         players_out.append(entry)
 
-    has_any_api_games = any(p["games"] > 0 for p in players_out)
-    final_players = (
-        players_out
-        if has_any_api_games or not existing.get("players")
-        else existing["players"]
-    )
-
     output = {
         "season": 10,
         "season10StartUnix": season_start,
         "updatedAtUnix": int(time.time()),
-        "players": final_players,
+        "players": players_out,
     }
     STATS_PATH.write_text(
         json.dumps(output, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
-    print(f"Готово. Сезон: 10, старт (UTC): {season_start}, игроков: {len(final_players)}")
+    print(f"Готово. Сезон: 10, старт (UTC): {season_start}, игроков: {len(players_out)}")
 
 
 if __name__ == "__main__":
