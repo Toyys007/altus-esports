@@ -275,8 +275,8 @@
             <span class="w-2 h-2 bg-altus-accent inline-block shrink-0"></span>
             <span>Учтены все командные калибровочные матчи 9–10 декабря (включая карту Nuke в неполном составе).</span>
           </div>
-          <div class="font-display font-semibold text-altus-textPrimary uppercase tracking-[0.04em] num shrink-0">
-            Среднее по ростеру: <span class="text-altus-accent">1.25</span> Рейтинг · <span class="text-altus-accent">88.5</span> СУ/Р
+          <div class="font-display font-semibold text-altus-textPrimary uppercase tracking-[0.04em] num shrink-0" id="rosterAveragesSummary">
+            Среднее по ростеру: <span class="text-altus-accent" id="avgRatingText">-</span> Рейтинг · <span class="text-altus-accent" id="avgAdrText">-</span> СУ/Р
           </div>
         </div>
       </div>
@@ -285,30 +285,7 @@
   </main>
 
   <!-- ================= FOOTER ================= -->
-  <footer class="bg-altus-dark text-white border-t border-altus-borderDark pt-14 pb-9">
-    <div class="max-w-[1280px] mx-auto px-4 sm:px-8">
-      <p class="font-display font-bold uppercase text-4xl sm:text-7xl leading-[0.96] tracking-[-0.03em] flex flex-wrap gap-x-4 select-none">
-        <span class="text-white">Altus</span><span class="footer-stroke">Esports</span>
-      </p>
-      <div class="h-px bg-altus-borderDark my-8"></div>
-      <div class="flex flex-col sm:flex-row justify-between gap-2 text-xs font-medium tracking-[0.06em] uppercase text-altus-textOnDark2">
-        <span>ALTUS ESPORTS © 2026 <span class="text-altus-accent">·</span> Internal Team Environment</span>
-        <span>Counter-Strike 2 <span class="text-altus-accent">·</span> Ukraine</span>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Всплывающее уведомление о копировании -->
-  <div id="toast" class="fixed bottom-5 right-5 z-50 bg-altus-dark text-white border border-altus-accent px-4 py-3 rounded-sm shadow-xl text-xs font-semibold uppercase tracking-[0.06em] flex items-center gap-2.5 translate-y-16 opacity-0 pointer-events-none transition-all duration-300">
-    <span class="w-2 h-2 bg-altus-accent rounded-full"></span>
-    <span>Таблица скопирована в буфер обмена</span>
-  </div>
-
-<script>
-(function () {
-  "use strict";
-
-  // Данные игроков ALTUS ESPORTS за первые дни калибровки (с полными именами)
+  // Данные игроков ALTUS ESPORTS: если ./stats.json не подгрузился или данных нет — в ячейках статы будет "-"
   const rosterStats = [
     {
       nick: "Toyys007",
@@ -316,14 +293,14 @@
       group: "starter",
       statusLabel: "Starter",
       role: "IGL / Rifler",
-      games: 6,
-      record: "5–1",
-      rating: 1.24,
-      kills: 99,
-      deaths: 84,
-      assists: 23,
-      kd: 1.18,
-      adr: 82.8
+      games: null,
+      record: null,
+      rating: null,
+      kills: null,
+      deaths: null,
+      assists: null,
+      kd: null,
+      adr: null
     },
     {
       nick: "Comrad",
@@ -331,14 +308,14 @@
       group: "starter",
       statusLabel: "Starter",
       role: "Support / Rifler",
-      games: 6,
-      record: "5–1",
-      rating: 1.23,
-      kills: 101,
-      deaths: 77,
-      assists: 30,
-      kd: 1.31,
-      adr: 83.4
+      games: null,
+      record: null,
+      rating: null,
+      kills: null,
+      deaths: null,
+      assists: null,
+      kd: null,
+      adr: null
     },
     {
       nick: "mushamihail",
@@ -346,14 +323,14 @@
       group: "starter",
       statusLabel: "Starter",
       role: "Entry / Rifler",
-      games: 3,
-      record: "3–0",
-      rating: 1.46,
-      kills: 43,
-      deaths: 32,
-      assists: 15,
-      kd: 1.34,
-      adr: 84.2
+      games: null,
+      record: null,
+      rating: null,
+      kills: null,
+      deaths: null,
+      assists: null,
+      kd: null,
+      adr: null
     },
     {
       nick: "zxcsufferd",
@@ -361,14 +338,14 @@
       group: "starter",
       statusLabel: "Starter",
       role: "Lurker / Rifler",
-      games: 2,
-      record: "2–0",
-      rating: 1.21,
-      kills: 34,
-      deaths: 24,
-      assists: 10,
-      kd: 1.42,
-      adr: 96.3
+      games: null,
+      record: null,
+      rating: null,
+      kills: null,
+      deaths: null,
+      assists: null,
+      kd: null,
+      adr: null
     },
     {
       nick: "Ice_k0t",
@@ -377,14 +354,14 @@
       group: "starter",
       statusLabel: "Starter",
       role: "Entry / Rifler",
-      games: 3,
-      record: "2–1",
-      rating: 1.08,
-      kills: 51,
-      deaths: 48,
-      assists: 13,
-      kd: 1.06,
-      adr: 85.8
+      games: null,
+      record: null,
+      rating: null,
+      kills: null,
+      deaths: null,
+      assists: null,
+      kd: null,
+      adr: null
     },
     {
       nick: "D1MPLEY1",
@@ -392,14 +369,14 @@
       group: "rotation",
       statusLabel: "Stand-in",
       role: "AWPer / Rifler",
-      games: 1,
-      record: "1–0",
-      rating: 1.39,
-      kills: 16,
-      deaths: 11,
-      assists: 6,
-      kd: 1.45,
-      adr: 96.8
+      games: null,
+      record: null,
+      rating: null,
+      kills: null,
+      deaths: null,
+      assists: null,
+      kd: null,
+      adr: null
     },
     {
       nick: "9_Shadow_9",
@@ -407,14 +384,14 @@
       group: "rotation",
       statusLabel: "Substitute",
       role: "Support / Rifler",
-      games: 1,
-      record: "1–0",
-      rating: 1.16,
-      kills: 14,
-      deaths: 11,
-      assists: 9,
-      kd: 1.27,
-      adr: 90.2
+      games: null,
+      record: null,
+      rating: null,
+      kills: null,
+      deaths: null,
+      assists: null,
+      kd: null,
+      adr: null
     }
   ];
 
@@ -425,6 +402,12 @@
   const tbody = document.getElementById("statsBody");
   const filterBtns = document.querySelectorAll(".filter-btn");
   const sortHeaders = document.querySelectorAll(".sort-th");
+  const avgRatingText = document.getElementById("avgRatingText");
+  const avgAdrText = document.getElementById("avgAdrText");
+
+  function hasNumber(val) {
+    return typeof val === "number" && Number.isFinite(val);
+  }
 
   function getStatusBadge(player) {
     if (player.statusLabel === "Starter") {
@@ -436,6 +419,23 @@
     return `<span class="inline-block px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.08em] bg-altus-surface text-altus-textSecondary border border-altus-borderLight rounded-sm">Substitute</span>`;
   }
 
+  function updateAveragesSummary(list) {
+    const ratingItems = list.filter(p => hasNumber(p.rating));
+    const adrItems = list.filter(p => hasNumber(p.adr));
+
+    if (avgRatingText) {
+      avgRatingText.textContent = ratingItems.length > 0
+        ? (ratingItems.reduce((acc, p) => acc + p.rating, 0) / ratingItems.length).toFixed(2)
+        : "-";
+    }
+
+    if (avgAdrText) {
+      avgAdrText.textContent = adrItems.length > 0
+        ? (adrItems.reduce((acc, p) => acc + p.adr, 0) / adrItems.length).toFixed(1)
+        : "-";
+    }
+  }
+
   function renderTable() {
     try {
       const filtered = rosterStats.filter(p => {
@@ -443,9 +443,17 @@
         return p.group === currentFilter;
       });
 
+      updateAveragesSummary(filtered);
+
       const sorted = [...filtered].sort((a, b) => {
         let valA = a[sortKey];
         let valB = b[sortKey];
+        const emptyA = valA === null || valA === undefined || valA === "";
+        const emptyB = valB === null || valB === undefined || valB === "";
+        if (emptyA && emptyB) return 0;
+        if (emptyA) return 1;
+        if (emptyB) return -1;
+
         if (typeof valA === "string") {
           return sortAsc ? valA.localeCompare(valB) : valB.localeCompare(valA);
         }
@@ -454,7 +462,8 @@
 
       tbody.innerHTML = sorted.map((p, index) => {
         const rankNum = String(index + 1).padStart(2, "0");
-        const isTopRating = p.rating >= 1.30;
+        const hasRating = hasNumber(p.rating);
+        const isTopRating = hasRating && p.rating >= 1.30;
         const ratingBadgeClass = isTopRating
           ? "bg-altus-accent text-white"
           : "bg-altus-surface text-altus-textPrimary border border-altus-borderLight";
@@ -462,6 +471,18 @@
         const altNickHtml = p.altNick
           ? `<span class="text-xs font-normal text-altus-textSecondary ml-1">(${p.altNick})</span>`
           : "";
+
+        const gamesDisplay = hasNumber(p.games) ? p.games : "-";
+        const recordDisplay = p.record ? `(${p.record})` : "(-)";
+        const ratingDisplay = hasRating ? p.rating.toFixed(2) : "-";
+
+        const hasKda = hasNumber(p.kills) && hasNumber(p.deaths) && hasNumber(p.assists);
+        const kdaHtml = hasKda
+          ? `<span>${p.kills}</span><span class="text-altus-textSecondary mx-0.5">/</span><span>${p.deaths}</span><span class="text-altus-textSecondary mx-0.5">/</span><span>${p.assists}</span>`
+          : `<span>- / - / -</span>`;
+
+        const kdDisplay = hasNumber(p.kd) ? p.kd.toFixed(2) : "-";
+        const adrDisplay = hasNumber(p.adr) ? p.adr.toFixed(1) : "-";
 
         return `
           <tr class="hover:bg-altus-surface/80 transition-colors group">
@@ -498,32 +519,79 @@
               </div>
             </td>
             <td class="py-4 px-4 text-center num">
-              <span class="font-display font-bold text-altus-textPrimary">${p.games}</span>
-              <span class="text-xs font-medium text-altus-textSecondary ml-1">(${p.record})</span>
+              <span class="font-display font-bold text-altus-textPrimary">${gamesDisplay}</span>
+              <span class="text-xs font-medium text-altus-textSecondary ml-1">${recordDisplay}</span>
             </td>
             <td class="py-4 px-4 text-center num">
               <span class="inline-block min-w-[54px] px-2.5 py-1 font-display font-bold text-sm rounded-sm ${ratingBadgeClass}">
-                ${p.rating.toFixed(2)}
+                ${ratingDisplay}
               </span>
             </td>
             <td class="py-4 px-4 text-center font-medium text-altus-textPrimary num">
-              <span>${p.kills}</span>
-              <span class="text-altus-textSecondary mx-0.5">/</span>
-              <span>${p.deaths}</span>
-              <span class="text-altus-textSecondary mx-0.5">/</span>
-              <span>${p.assists}</span>
+              ${kdaHtml}
             </td>
             <td class="py-4 px-4 text-center font-display font-bold text-altus-textPrimary num">
-              ${p.kd.toFixed(2)}
+              ${kdDisplay}
             </td>
             <td class="py-4 px-5 text-right font-display font-bold text-altus-textPrimary num">
-              ${p.adr.toFixed(1)}
+              ${adrDisplay}
             </td>
           </tr>
         `;
       }).join("");
     } catch (err) {
       console.error("Ошибка при отрисовке таблицы:", err);
+    }
+  }
+
+  // Загрузка живой статистики из ./stats.json, если файл существует и содержит данные игроков
+  async function loadLiveStats() {
+    try {
+      const response = await fetch("./stats.json?v=" + Date.now(), { cache: "no-store" });
+      if (!response.ok) return;
+      const data = await response.json();
+      if (!data || !Array.isArray(data.players) || data.players.length === 0) return;
+
+      const byNick = new Map(
+        data.players
+          .filter(item => item && item.nick)
+          .map(item => [String(item.nick).toLowerCase(), item])
+      );
+
+      for (let i = 0; i < rosterStats.length; i++) {
+        const current = rosterStats[i];
+        const found = byNick.get(String(current.nick).toLowerCase());
+        if (!found) continue;
+
+        const hasApiData =
+          typeof found.games === "number" ||
+          typeof found.rating === "number" ||
+          typeof found.kills === "number" ||
+          typeof found.kd === "number" ||
+          typeof found.adr === "number";
+
+        if (!hasApiData) continue;
+
+        rosterStats[i] = {
+          ...current,
+          fullName: found.fullName || current.fullName,
+          group: found.group || current.group,
+          statusLabel: found.statusLabel || current.statusLabel,
+          role: found.role || current.role,
+          games: typeof found.games === "number" ? found.games : null,
+          record: found.record || null,
+          rating: typeof found.rating === "number" ? found.rating : null,
+          kills: typeof found.kills === "number" ? found.kills : null,
+          deaths: typeof found.deaths === "number" ? found.deaths : null,
+          assists: typeof found.assists === "number" ? found.assists : null,
+          kd: typeof found.kd === "number" ? found.kd : null,
+          adr: typeof found.adr === "number" ? found.adr : null
+        };
+      }
+
+      renderTable();
+    } catch (err) {
+      console.warn("Не удалось подгрузить ./stats.json, остаются прочерки '-':", err);
     }
   }
 
@@ -584,9 +652,17 @@
     const lines = [
       "ALTUS ESPORTS // CALIBRATION STATS (DEC 2026)",
       "------------------------------------------------------------",
-      ...rosterStats.map(p =>
-        `${p.nick} (${p.fullName}) | ${p.statusLabel} • ${p.role} | Игр: ${p.games} (${p.record}) | Рейтинг: ${p.rating.toFixed(2)} | У/С/А: ${p.kills}/${p.deaths}/${p.assists} | У/С: ${p.kd.toFixed(2)} | СУ/Р: ${p.adr.toFixed(1)}`
-      )
+      ...rosterStats.map(p => {
+        const g = hasNumber(p.games) ? p.games : "-";
+        const rec = p.record || "-";
+        const r = hasNumber(p.rating) ? p.rating.toFixed(2) : "-";
+        const k = hasNumber(p.kills) ? p.kills : "-";
+        const d = hasNumber(p.deaths) ? p.deaths : "-";
+        const a = hasNumber(p.assists) ? p.assists : "-";
+        const kd = hasNumber(p.kd) ? p.kd.toFixed(2) : "-";
+        const adr = hasNumber(p.adr) ? p.adr.toFixed(1) : "-";
+        return `${p.nick} (${p.fullName}) | ${p.statusLabel} • ${p.role} | Игр: ${g} (${rec}) | Рейтинг: ${r} | У/С/А: ${k}/${d}/${a} | У/С: ${kd} | СУ/Р: ${adr}`;
+      })
     ];
 
     const textArea = document.createElement("textarea");
@@ -607,8 +683,9 @@
     document.body.removeChild(textArea);
   });
 
-  // Первичная отрисовка
+  // Первичная отрисовка с прочерками '-' и попытка подтянуть живой ./stats.json
   renderTable();
+  loadLiveStats();
 })();
 </script>
 </body>
