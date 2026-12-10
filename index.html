@@ -1,0 +1,615 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ALTUS ESPORTS — Статистика калибровки CS2</title>
+<meta name="description" content="Сводная таблица и аналитика состава ALTUS ESPORTS за первые дни калибровки нового сезона CS2.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='28 32 119 120'%3E%3Cpath fill='%23FF5A1F' d='M88 32 28 152 75 115 146 73 75 102 89 70Z'/%3E%3Cpath fill='%23C9420F' d='M88 32 28 152 58 128 89 70Z'/%3E%3Cpath fill='%23FFFFFF' d='M90 33v38l8 14 15-7Z'/%3E%3Cpath fill='%23FFFFFF' d='M111 106l13-7 23 49-19-20-13-6-6-13Z'/%3E%3Cpath fill='%23FF5A1F' d='M101 124h16l11 5 19 23Z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          altus: {
+            accent: '#FF5A1F',
+            accentHover: '#E04812',
+            dark: '#0F1012',
+            darkCard: '#17191D',
+            borderDark: '#262930',
+            surface: '#F4F5F7',
+            borderLight: '#E3E6EA',
+            textPrimary: '#111214',
+            textSecondary: '#5A5F68',
+            textOnDark2: '#A1A7B3'
+          }
+        },
+        fontFamily: {
+          display: ['"Space Grotesk"', 'sans-serif'],
+          sans: ['"Inter"', 'sans-serif']
+        }
+      }
+    }
+  }
+</script>
+<style>
+  /* Базовые токены и скроллбар в стиле ALTUS ESPORTS */
+  :root {
+    --accent: #FF5A1F;
+    --bg-dark: #0F1012;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    font-family: "Inter", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: #FF5A1F;
+    color: #FFFFFF;
+  }
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+  .hero-grid-bg {
+    background-image:
+      repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.03) 0 1px, transparent 1px 36px),
+      repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.03) 0 1px, transparent 1px 36px);
+  }
+  .text-stroke {
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.45);
+  }
+  .footer-stroke {
+    color: transparent;
+    -webkit-text-stroke: 1px #3A3F47;
+  }
+  /* Кастомный скроллбар для таблицы на мобильных экранах */
+  .table-scroll::-webkit-scrollbar {
+    height: 6px;
+  }
+  .table-scroll::-webkit-scrollbar-track {
+    background: #F4F5F7;
+  }
+  .table-scroll::-webkit-scrollbar-thumb {
+    background: #CBD0D8;
+    border-radius: 3px;
+  }
+  .table-scroll::-webkit-scrollbar-thumb:hover {
+    background: #FF5A1F;
+  }
+  /* Контейнер под многоцветный логотип ALTUS */
+  .brand-mark {
+    width: 34px;
+    height: 34px;
+    border: 1px solid #262930;
+    flex: none;
+    display: grid;
+    place-items: center;
+    padding: 4px;
+    transition: border-color 0.2s cubic-bezier(.22,.61,.21,1), transform 0.2s cubic-bezier(.22,.61,.21,1);
+  }
+  .brand:hover .brand-mark {
+    border-color: #FF5A1F;
+    transform: translateY(-1px);
+  }
+  .brand-mark svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+</style>
+</head>
+<body class="bg-white text-altus-textPrimary flex flex-col min-h-screen">
+
+  <!-- ================= TOPBAR ================= -->
+  <header class="sticky top-0 z-50 h-[72px] bg-[#0F1012]/90 backdrop-blur-md border-b border-altus-borderDark">
+    <div class="max-w-[1280px] mx-auto px-4 sm:px-8 h-full flex items-center justify-between gap-4">
+      <a class="brand flex items-center gap-3 min-h-[44px]" href="#top" aria-label="ALTUS ESPORTS — back to top">
+        <span class="brand-mark" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="28 32 119 120" width="119" height="120">
+            <path fill="#FF5A1F" d="M88 32 28 152 75 115 146 73 75 102 89 70Z" />
+            <path fill="#C9420F" d="M88 32 28 152 58 128 89 70Z" />
+            <path fill="#FFFFFF" d="M90 33v38l8 14 15-7Z" />
+            <path fill="#FFFFFF" d="M111 106l13-7 23 49-19-20-13-6-6-13Z" />
+            <path fill="#FF5A1F" d="M101 124h16l11 5 19 23Z" />
+          </svg>
+        </span>
+        <span class="font-display font-bold text-[19px] tracking-[0.02em] text-white">
+          ALTUS<em class="not-italic text-altus-accent">.</em>
+        </span>
+        <span class="hidden sm:inline-block text-[10px] font-semibold tracking-[0.32em] uppercase text-altus-textOnDark2 border-l border-altus-borderDark pl-3">
+          Esports
+        </span>
+      </a>
+
+      <div class="flex items-center gap-3 sm:gap-5">
+        <span class="hidden md:inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.08em] uppercase text-altus-textOnDark2">
+          <span class="w-1.5 h-1.5 bg-altus-accent rounded-full"></span>
+          Season Calibration · Dec 2026
+        </span>
+        <button id="copyTableBtn" type="button" class="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold uppercase tracking-[0.08em] bg-altus-darkCard hover:bg-altus-accent text-white hover:text-[#0F1012] border border-altus-borderDark hover:border-altus-accent transition-all rounded-sm cursor-pointer">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+          <span id="copyBtnLabel">Скопировать сводку</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= COMPACT HERO BANNER ================= -->
+  <section id="top" class="bg-altus-dark text-white hero-grid-bg border-b border-altus-borderDark">
+    <div class="max-w-[1280px] mx-auto px-4 sm:px-8 pt-12 pb-10 sm:pt-16 sm:pb-14">
+      <div class="inline-flex items-center gap-2.5 bg-altus-accent/15 border border-altus-accent/35 px-3.5 py-1.5 mb-5 rounded-sm">
+        <span class="w-1.5 h-1.5 bg-altus-accent"></span>
+        <span class="text-[11px] font-semibold tracking-[0.08em] uppercase text-altus-accent">
+          Counter-Strike 2 Division · Calibration Report
+        </span>
+      </div>
+
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div>
+          <h1 class="font-display font-bold uppercase text-4xl sm:text-6xl leading-[0.98] tracking-[-0.03em]">
+            Altus Esports <span class="block sm:inline text-stroke">Stats</span>
+          </h1>
+          <p class="mt-4 text-sm sm:text-base text-altus-textOnDark2 border-l-2 border-altus-accent pl-4 max-w-xl">
+            Сводная таблица индивидуальных показателей основного состава и ротации за первые дни калибровки нового сезона FACEIT (9–10 декабря).
+          </p>
+        </div>
+
+        <!-- Краткий паспорт калибровки -->
+        <div class="grid grid-cols-3 border border-white/15 bg-white/[0.03] rounded-sm shrink-0">
+          <div class="px-4 py-3 sm:px-5 sm:py-3.5 border-r border-white/10">
+            <span class="block text-[10px] font-semibold tracking-[0.08em] uppercase text-altus-textOnDark2">Фулл-стак</span>
+            <span class="block font-display font-bold text-lg sm:text-xl text-white num mt-0.5">5<em class="not-italic text-altus-accent">–</em>0</span>
+          </div>
+          <div class="px-4 py-3 sm:px-5 sm:py-3.5 border-r border-white/10">
+            <span class="block text-[10px] font-semibold tracking-[0.08em] uppercase text-altus-textOnDark2">Маппул</span>
+            <span class="block font-display font-bold text-lg sm:text-xl text-white mt-0.5">Anubis · Mirage</span>
+          </div>
+          <div class="px-4 py-3 sm:px-5 sm:py-3.5">
+            <span class="block text-[10px] font-semibold tracking-[0.08em] uppercase text-altus-textOnDark2">Регион</span>
+            <span class="block font-display font-bold text-lg sm:text-xl text-white mt-0.5">Ukraine</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MAIN TABLE SECTION ================= -->
+  <main class="flex-1 py-12 sm:py-16 bg-white">
+    <div class="max-w-[1280px] mx-auto px-4 sm:px-8">
+
+      <!-- Заголовок секции + фильтры -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+        <div>
+          <p class="text-xs font-semibold tracking-[0.08em] uppercase text-altus-textSecondary">
+            <span class="text-altus-accent">ALTUS /</span> Internal Performance Ledger
+          </p>
+          <h2 class="font-display font-bold uppercase text-3xl sm:text-5xl tracking-[-0.03em] leading-[1.05] mt-2">
+            <span class="text-altus-accent">01 /</span> Сводная таблица
+          </h2>
+        </div>
+
+        <!-- Переключатель фильтра статуса -->
+        <div class="inline-flex flex-wrap gap-1.5 bg-altus-surface p-1.5 border border-altus-borderLight rounded-sm self-start md:self-auto" role="group" aria-label="Фильтр состава">
+          <button type="button" data-filter="all" class="filter-btn active px-3.5 py-2 text-xs font-semibold uppercase tracking-[0.06em] rounded-sm transition-colors bg-altus-dark text-white cursor-pointer">
+            Весь состав (7)
+          </button>
+          <button type="button" data-filter="starter" class="filter-btn px-3.5 py-2 text-xs font-semibold uppercase tracking-[0.06em] rounded-sm transition-colors text-altus-textSecondary hover:text-altus-textPrimary cursor-pointer">
+            Основа · Starter (5)
+          </button>
+          <button type="button" data-filter="rotation" class="filter-btn px-3.5 py-2 text-xs font-semibold uppercase tracking-[0.06em] rounded-sm transition-colors text-altus-textSecondary hover:text-altus-textPrimary cursor-pointer">
+            Замены · Rotation (2)
+          </button>
+        </div>
+      </div>
+
+      <!-- Контейнер таблицы -->
+      <div class="border border-altus-borderLight bg-white rounded-sm shadow-[0_16px_40px_-24px_rgba(17,18,20,0.18)] overflow-hidden">
+        <div class="overflow-x-auto table-scroll">
+          <table class="w-full text-left border-collapse min-w-[880px]" id="statsTable">
+            <thead>
+              <tr class="bg-altus-dark text-white border-b border-altus-borderDark select-none">
+                <th class="py-4 px-5 text-[11px] font-semibold tracking-[0.08em] uppercase text-altus-textOnDark2 w-[64px]">
+                  #
+                </th>
+                <th data-sort="nick" class="sort-th py-4 px-5 text-[11px] font-semibold tracking-[0.08em] uppercase text-white cursor-pointer hover:text-altus-accent transition-colors">
+                  <div class="flex items-center gap-1.5">
+                    <span>Игрок</span>
+                    <span class="sort-icon text-altus-textOnDark2 text-[10px]">↕</span>
+                  </div>
+                </th>
+                <th class="py-4 px-5 text-[11px] font-semibold tracking-[0.08em] uppercase text-altus-textOnDark2">
+                  Статус и роль
+                </th>
+                <th data-sort="games" class="sort-th py-4 px-4 text-[11px] font-semibold tracking-[0.08em] uppercase text-white text-center cursor-pointer hover:text-altus-accent transition-colors">
+                  <div class="inline-flex items-center justify-center gap-1.5">
+                    <span>Игр (В–П)</span>
+                    <span class="sort-icon text-altus-textOnDark2 text-[10px]">↕</span>
+                  </div>
+                </th>
+                <th data-sort="rating" class="sort-th py-4 px-4 text-[11px] font-semibold tracking-[0.08em] uppercase text-altus-accent text-center cursor-pointer hover:text-white transition-colors">
+                  <div class="inline-flex items-center justify-center gap-1.5">
+                    <span>Ср. рейтинг</span>
+                    <span class="sort-icon text-altus-accent text-[10px]">↓</span>
+                  </div>
+                </th>
+                <th data-sort="kills" class="sort-th py-4 px-4 text-[11px] font-semibold tracking-[0.08em] uppercase text-white text-center cursor-pointer hover:text-altus-accent transition-colors">
+                  <div class="inline-flex items-center justify-center gap-1.5">
+                    <span>Всего У / С / А</span>
+                    <span class="sort-icon text-altus-textOnDark2 text-[10px]">↕</span>
+                  </div>
+                </th>
+                <th data-sort="kd" class="sort-th py-4 px-4 text-[11px] font-semibold tracking-[0.08em] uppercase text-white text-center cursor-pointer hover:text-altus-accent transition-colors">
+                  <div class="inline-flex items-center justify-center gap-1.5">
+                    <span>Сумм. У/С</span>
+                    <span class="sort-icon text-altus-textOnDark2 text-[10px]">↕</span>
+                  </div>
+                </th>
+                <th data-sort="adr" class="sort-th py-4 px-5 text-[11px] font-semibold tracking-[0.08em] uppercase text-white text-right cursor-pointer hover:text-altus-accent transition-colors">
+                  <div class="inline-flex items-center justify-end gap-1.5">
+                    <span>Ср. СУ/Р</span>
+                    <span class="sort-icon text-altus-textOnDark2 text-[10px]">↕</span>
+                  </div>
+                </th>
+              </tr>
+            </thead>
+            <tbody id="statsBody" class="divide-y divide-altus-borderLight text-sm">
+              <!-- Строки рендерятся через JS -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Подвал таблицы с примечанием и средними значениями -->
+        <div class="bg-altus-surface px-5 py-4 border-t border-altus-borderLight flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-altus-textSecondary">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 bg-altus-accent inline-block shrink-0"></span>
+            <span>Учтены все командные калибровочные матчи 9–10 декабря (включая карту Nuke в неполном составе).</span>
+          </div>
+          <div class="font-display font-semibold text-altus-textPrimary uppercase tracking-[0.04em] num shrink-0">
+            Среднее по ростеру: <span class="text-altus-accent">1.25</span> Рейтинг · <span class="text-altus-accent">88.5</span> СУ/Р
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="bg-altus-dark text-white border-t border-altus-borderDark pt-14 pb-9">
+    <div class="max-w-[1280px] mx-auto px-4 sm:px-8">
+      <p class="font-display font-bold uppercase text-4xl sm:text-7xl leading-[0.96] tracking-[-0.03em] flex flex-wrap gap-x-4 select-none">
+        <span class="text-white">Altus</span><span class="footer-stroke">Esports</span>
+      </p>
+      <div class="h-px bg-altus-borderDark my-8"></div>
+      <div class="flex flex-col sm:flex-row justify-between gap-2 text-xs font-medium tracking-[0.06em] uppercase text-altus-textOnDark2">
+        <span>ALTUS ESPORTS © 2026 <span class="text-altus-accent">·</span> Internal Team Environment</span>
+        <span>Counter-Strike 2 <span class="text-altus-accent">·</span> Ukraine</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Всплывающее уведомление о копировании -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 bg-altus-dark text-white border border-altus-accent px-4 py-3 rounded-sm shadow-xl text-xs font-semibold uppercase tracking-[0.06em] flex items-center gap-2.5 translate-y-16 opacity-0 pointer-events-none transition-all duration-300">
+    <span class="w-2 h-2 bg-altus-accent rounded-full"></span>
+    <span>Таблица скопирована в буфер обмена</span>
+  </div>
+
+<script>
+(function () {
+  "use strict";
+
+  // Данные игроков ALTUS ESPORTS за первые дни калибровки (с полными именами)
+  const rosterStats = [
+    {
+      nick: "Toyys007",
+      fullName: "Евгений",
+      group: "starter",
+      statusLabel: "Starter",
+      role: "IGL / Rifler",
+      games: 6,
+      record: "5–1",
+      rating: 1.24,
+      kills: 99,
+      deaths: 84,
+      assists: 23,
+      kd: 1.18,
+      adr: 82.8
+    },
+    {
+      nick: "Comrad",
+      fullName: "Давид",
+      group: "starter",
+      statusLabel: "Starter",
+      role: "Support / Rifler",
+      games: 6,
+      record: "5–1",
+      rating: 1.23,
+      kills: 101,
+      deaths: 77,
+      assists: 30,
+      kd: 1.31,
+      adr: 83.4
+    },
+    {
+      nick: "mushamihail",
+      fullName: "Иван",
+      group: "starter",
+      statusLabel: "Starter",
+      role: "Entry / Rifler",
+      games: 3,
+      record: "3–0",
+      rating: 1.46,
+      kills: 43,
+      deaths: 32,
+      assists: 15,
+      kd: 1.34,
+      adr: 84.2
+    },
+    {
+      nick: "zxcsufferd",
+      fullName: "Константин",
+      group: "starter",
+      statusLabel: "Starter",
+      role: "Lurker / Rifler",
+      games: 2,
+      record: "2–0",
+      rating: 1.21,
+      kills: 34,
+      deaths: 24,
+      assists: 10,
+      kd: 1.42,
+      adr: 96.3
+    },
+    {
+      nick: "Ice_k0t",
+      altNick: "Admiral-UEB1",
+      fullName: "Александр",
+      group: "starter",
+      statusLabel: "Starter",
+      role: "Entry / Rifler",
+      games: 3,
+      record: "2–1",
+      rating: 1.08,
+      kills: 51,
+      deaths: 48,
+      assists: 13,
+      kd: 1.06,
+      adr: 85.8
+    },
+    {
+      nick: "D1MPLEY1",
+      fullName: "Дмитрий",
+      group: "rotation",
+      statusLabel: "Stand-in",
+      role: "AWPer / Rifler",
+      games: 1,
+      record: "1–0",
+      rating: 1.39,
+      kills: 16,
+      deaths: 11,
+      assists: 6,
+      kd: 1.45,
+      adr: 96.8
+    },
+    {
+      nick: "9_Shadow_9",
+      fullName: "Никита",
+      group: "rotation",
+      statusLabel: "Substitute",
+      role: "Support / Rifler",
+      games: 1,
+      record: "1–0",
+      rating: 1.16,
+      kills: 14,
+      deaths: 11,
+      assists: 9,
+      kd: 1.27,
+      adr: 90.2
+    }
+  ];
+
+  let currentFilter = "all";
+  let sortKey = "rating";
+  let sortAsc = false;
+
+  const tbody = document.getElementById("statsBody");
+  const filterBtns = document.querySelectorAll(".filter-btn");
+  const sortHeaders = document.querySelectorAll(".sort-th");
+
+  function getStatusBadge(player) {
+    if (player.statusLabel === "Starter") {
+      return `<span class="inline-block px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.08em] bg-altus-accent/12 text-altus-accent border border-altus-accent/35 rounded-sm">Starter</span>`;
+    }
+    if (player.statusLabel === "Stand-in") {
+      return `<span class="inline-block px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.08em] bg-altus-dark text-white border border-altus-borderDark rounded-sm">Stand-in</span>`;
+    }
+    return `<span class="inline-block px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.08em] bg-altus-surface text-altus-textSecondary border border-altus-borderLight rounded-sm">Substitute</span>`;
+  }
+
+  function renderTable() {
+    try {
+      const filtered = rosterStats.filter(p => {
+        if (currentFilter === "all") return true;
+        return p.group === currentFilter;
+      });
+
+      const sorted = [...filtered].sort((a, b) => {
+        let valA = a[sortKey];
+        let valB = b[sortKey];
+        if (typeof valA === "string") {
+          return sortAsc ? valA.localeCompare(valB) : valB.localeCompare(valA);
+        }
+        return sortAsc ? valA - valB : valB - valA;
+      });
+
+      tbody.innerHTML = sorted.map((p, index) => {
+        const rankNum = String(index + 1).padStart(2, "0");
+        const isTopRating = p.rating >= 1.30;
+        const ratingBadgeClass = isTopRating
+          ? "bg-altus-accent text-white"
+          : "bg-altus-surface text-altus-textPrimary border border-altus-borderLight";
+
+        const altNickHtml = p.altNick
+          ? `<span class="text-xs font-normal text-altus-textSecondary ml-1">(${p.altNick})</span>`
+          : "";
+
+        return `
+          <tr class="hover:bg-altus-surface/80 transition-colors group">
+            <td class="py-4 px-5 font-display font-bold text-sm text-altus-accent num">
+              ${rankNum}
+            </td>
+            <td class="py-4 px-5">
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 p-1.5 bg-altus-dark grid place-items-center shrink-0 border border-altus-borderDark group-hover:border-altus-accent transition-colors">
+                  <svg class="w-full h-full block" xmlns="http://www.w3.org/2000/svg" viewBox="28 32 119 120">
+                    <path fill="#FF5A1F" d="M88 32 28 152 75 115 146 73 75 102 89 70Z" />
+                    <path fill="#C9420F" d="M88 32 28 152 58 128 89 70Z" />
+                    <path fill="#FFFFFF" d="M90 33v38l8 14 15-7Z" />
+                    <path fill="#FFFFFF" d="M111 106l13-7 23 49-19-20-13-6-6-13Z" />
+                    <path fill="#FF5A1F" d="M101 124h16l11 5 19 23Z" />
+                  </svg>
+                </div>
+                <div>
+                  <div class="font-display font-bold text-base text-altus-textPrimary leading-tight">
+                    ${p.nick}${altNickHtml}
+                  </div>
+                  <div class="text-xs font-medium text-altus-textSecondary mt-0.5">
+                    ${p.fullName}
+                  </div>
+                </div>
+              </div>
+            </td>
+            <td class="py-4 px-5">
+              <div class="flex flex-wrap items-center gap-2">
+                ${getStatusBadge(p)}
+                <span class="text-xs font-semibold uppercase tracking-[0.06em] text-altus-textSecondary">
+                  ${p.role}
+                </span>
+              </div>
+            </td>
+            <td class="py-4 px-4 text-center num">
+              <span class="font-display font-bold text-altus-textPrimary">${p.games}</span>
+              <span class="text-xs font-medium text-altus-textSecondary ml-1">(${p.record})</span>
+            </td>
+            <td class="py-4 px-4 text-center num">
+              <span class="inline-block min-w-[54px] px-2.5 py-1 font-display font-bold text-sm rounded-sm ${ratingBadgeClass}">
+                ${p.rating.toFixed(2)}
+              </span>
+            </td>
+            <td class="py-4 px-4 text-center font-medium text-altus-textPrimary num">
+              <span>${p.kills}</span>
+              <span class="text-altus-textSecondary mx-0.5">/</span>
+              <span>${p.deaths}</span>
+              <span class="text-altus-textSecondary mx-0.5">/</span>
+              <span>${p.assists}</span>
+            </td>
+            <td class="py-4 px-4 text-center font-display font-bold text-altus-textPrimary num">
+              ${p.kd.toFixed(2)}
+            </td>
+            <td class="py-4 px-5 text-right font-display font-bold text-altus-textPrimary num">
+              ${p.adr.toFixed(1)}
+            </td>
+          </tr>
+        `;
+      }).join("");
+    } catch (err) {
+      console.error("Ошибка при отрисовке таблицы:", err);
+    }
+  }
+
+  // Обработка фильтров
+  filterBtns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      currentFilter = btn.getAttribute("data-filter");
+      filterBtns.forEach(b => {
+        b.classList.remove("bg-altus-dark", "text-white");
+        b.classList.add("text-altus-textSecondary");
+      });
+      btn.classList.remove("text-altus-textSecondary");
+      btn.classList.add("bg-altus-dark", "text-white");
+      renderTable();
+    });
+  });
+
+  // Обработка сортировки по заголовкам
+  sortHeaders.forEach(th => {
+    th.addEventListener("click", () => {
+      const key = th.getAttribute("data-sort");
+      if (sortKey === key) {
+        sortAsc = !sortAsc;
+      } else {
+        sortKey = key;
+        sortAsc = key === "nick";
+      }
+
+      sortHeaders.forEach(h => {
+        h.classList.remove("text-altus-accent");
+        h.classList.add("text-white");
+        const icon = h.querySelector(".sort-icon");
+        if (icon) {
+          icon.textContent = "↕";
+          icon.classList.remove("text-altus-accent");
+          icon.classList.add("text-altus-textOnDark2");
+        }
+      });
+
+      th.classList.remove("text-white");
+      th.classList.add("text-altus-accent");
+      const activeIcon = th.querySelector(".sort-icon");
+      if (activeIcon) {
+        activeIcon.textContent = sortAsc ? "↑" : "↓";
+        activeIcon.classList.remove("text-altus-textOnDark2");
+        activeIcon.classList.add("text-altus-accent");
+      }
+
+      renderTable();
+    });
+  });
+
+  // Копирование текстовой таблицы для Discord
+  const copyBtn = document.getElementById("copyTableBtn");
+  const toast = document.getElementById("toast");
+
+  copyBtn.addEventListener("click", () => {
+    const lines = [
+      "ALTUS ESPORTS // CALIBRATION STATS (DEC 2026)",
+      "------------------------------------------------------------",
+      ...rosterStats.map(p =>
+        `${p.nick} (${p.fullName}) | ${p.statusLabel} • ${p.role} | Игр: ${p.games} (${p.record}) | Рейтинг: ${p.rating.toFixed(2)} | У/С/А: ${p.kills}/${p.deaths}/${p.assists} | У/С: ${p.kd.toFixed(2)} | СУ/Р: ${p.adr.toFixed(1)}`
+      )
+    ];
+
+    const textArea = document.createElement("textarea");
+    textArea.value = lines.join("\n");
+    textArea.style.position = "fixed";
+    textArea.style.left = "-9999px";
+    document.body.appendChild(textArea);
+    textArea.select();
+    try {
+      document.execCommand("copy");
+      toast.classList.remove("translate-y-16", "opacity-0");
+      setTimeout(() => {
+        toast.classList.add("translate-y-16", "opacity-0");
+      }, 2600);
+    } catch (e) {
+      console.error("Не удалось скопировать текст", e);
+    }
+    document.body.removeChild(textArea);
+  });
+
+  // Первичная отрисовка
+  renderTable();
+})();
+</script>
+</body>
+</html>
